@@ -7540,9 +7540,16 @@
         "overall_fidelity": {
           "high_faithful": 9,
           "material_undisclosed_drift_or_risk": 1,
+          "mostly_faithful_with_disclosed_gaps": 9,
+          "partial_or_weakened_formalization": 8
+        },
+        "overall_fidelity_holistic": {
+          "high_faithful": 9,
+          "material_undisclosed_drift_or_risk": 1,
           "mostly_faithful_with_disclosed_gaps": 11,
           "partial_or_weakened_formalization": 6
         },
+        "reconciled_count": 6,
         "mode1_severity": {
           "minor_disclosed": 16,
           "minor_undisclosed": 7,
@@ -7581,9 +7588,16 @@
         "overall_fidelity": {
           "high_faithful": 9,
           "material_undisclosed_drift_or_risk": 1,
+          "mostly_faithful_with_disclosed_gaps": 9,
+          "partial_or_weakened_formalization": 5
+        },
+        "overall_fidelity_holistic": {
+          "high_faithful": 9,
+          "material_undisclosed_drift_or_risk": 1,
           "mostly_faithful_with_disclosed_gaps": 10,
           "partial_or_weakened_formalization": 4
         },
+        "reconciled_count": 5,
         "mode1_severity": {
           "minor_disclosed": 16,
           "minor_undisclosed": 4,
@@ -7620,9 +7634,15 @@
         "count": 22,
         "overall_fidelity": {
           "high_faithful": 7,
+          "mostly_faithful_with_disclosed_gaps": 7,
+          "partial_or_weakened_formalization": 8
+        },
+        "overall_fidelity_holistic": {
+          "high_faithful": 7,
           "mostly_faithful_with_disclosed_gaps": 9,
           "partial_or_weakened_formalization": 6
         },
+        "reconciled_count": 6,
         "mode1_severity": {
           "minor_disclosed": 13,
           "minor_undisclosed": 7,
@@ -7659,9 +7679,15 @@
         "count": 19,
         "overall_fidelity": {
           "high_faithful": 7,
+          "mostly_faithful_with_disclosed_gaps": 7,
+          "partial_or_weakened_formalization": 5
+        },
+        "overall_fidelity_holistic": {
+          "high_faithful": 7,
           "mostly_faithful_with_disclosed_gaps": 8,
           "partial_or_weakened_formalization": 4
         },
+        "reconciled_count": 5,
         "mode1_severity": {
           "minor_disclosed": 13,
           "minor_undisclosed": 4,
@@ -7696,9 +7722,13 @@
       "eng_algorithmic_proof_t1": {
         "count": 3,
         "overall_fidelity": {
+          "partial_or_weakened_formalization": 3
+        },
+        "overall_fidelity_holistic": {
           "mostly_faithful_with_disclosed_gaps": 1,
           "partial_or_weakened_formalization": 2
         },
+        "reconciled_count": 1,
         "mode1_severity": {
           "minor_undisclosed": 3
         },
@@ -7730,6 +7760,11 @@
           "high_faithful": 1,
           "material_undisclosed_drift_or_risk": 1
         },
+        "overall_fidelity_holistic": {
+          "high_faithful": 1,
+          "material_undisclosed_drift_or_risk": 1
+        },
+        "reconciled_count": 0,
         "mode1_severity": {
           "minor_disclosed": 1,
           "moderate": 1
@@ -7761,6 +7796,11 @@
           "high_faithful": 1,
           "mostly_faithful_with_disclosed_gaps": 2
         },
+        "overall_fidelity_holistic": {
+          "high_faithful": 1,
+          "mostly_faithful_with_disclosed_gaps": 2
+        },
+        "reconciled_count": 0,
         "mode1_severity": {
           "minor_disclosed": 2,
           "none": 1
@@ -7806,6 +7846,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3a_minor_undisclosed",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -7836,6 +7878,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.29.0-rc1",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3c_disclosed_headline_scope_restriction",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -7867,6 +7911,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.33.1",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "none",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -7896,7 +7942,9 @@
         "commit_short_sha": "e775377",
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.29.0-rc6",
-        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "minor_disclosed",
@@ -7927,6 +7975,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.31.0",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3c_disclosed_headline_scope_restriction",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -7957,6 +8007,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.34.1",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "none",
         "mode2_severity": "none",
         "mode3_severity": "none",
@@ -7987,6 +8039,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.27.0",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8017,6 +8071,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3c_disclosed_headline_scope_restriction",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8046,7 +8102,9 @@
         "commit_short_sha": "4d0ae2b",
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
-        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8077,6 +8135,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8107,6 +8167,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3c_disclosed_headline_scope_restriction",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8137,6 +8199,8 @@
         "zenodo_record_id": "24136107",
         "lean_toolchain": "leanprover/lean4:v4.36.0-rc2",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3a_minor_undisclosed",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "minor_disclosed",
@@ -8167,6 +8231,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.34.1",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "none",
         "mode3_severity": "none",
@@ -8197,6 +8263,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8226,7 +8294,9 @@
         "commit_short_sha": "fba9242",
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0",
-        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8257,6 +8327,8 @@
         "zenodo_record_id": "23768172",
         "lean_toolchain": "leanprover/lean4:v4.35.0-rc4",
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "moderate",
         "mode2_severity": "moderate",
         "mode3_severity": "minor_undisclosed",
@@ -8288,6 +8360,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.35.0",
         "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R3b_custom_abstraction_boundary",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "minor_disclosed",
@@ -8319,6 +8393,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.36.0",
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "none",
@@ -8348,7 +8424,9 @@
         "commit_short_sha": "888a471",
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.33.0-rc1",
-        "overall_fidelity": "high_faithful",
+        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R3a_minor_undisclosed",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8378,7 +8456,9 @@
         "commit_short_sha": "8e6dede",
         "zenodo_record_id": null,
         "lean_toolchain": null,
-        "overall_fidelity": "high_faithful",
+        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R3a_minor_undisclosed",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8409,6 +8489,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.34.1",
         "overall_fidelity": "high_faithful",
+        "overall_fidelity_holistic": "high_faithful",
+        "fidelity_rule_id": "R4_full_headline_fidelity",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "none",
@@ -8439,6 +8521,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": null,
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "none",
@@ -8469,6 +8553,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.15.0",
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_disclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "none",
@@ -8499,6 +8585,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "overall_fidelity": "material_undisclosed_drift_or_risk",
+        "overall_fidelity_holistic": "material_undisclosed_drift_or_risk",
+        "fidelity_rule_id": "R1b_systemic_undisclosed_drift",
         "mode1_severity": "moderate",
         "mode2_severity": "moderate",
         "mode3_severity": "minor_undisclosed",
@@ -8529,6 +8617,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "moderate",
@@ -8558,7 +8648,9 @@
         "commit_short_sha": "dc0ec6f",
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.34.1",
-        "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+        "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "moderate",
         "mode3_severity": "none",
@@ -8589,6 +8681,8 @@
         "zenodo_record_id": null,
         "lean_toolchain": "leanprover/lean4:v4.26.0",
         "overall_fidelity": "partial_or_weakened_formalization",
+        "overall_fidelity_holistic": "partial_or_weakened_formalization",
+        "fidelity_rule_id": "R2_moderate_mode",
         "mode1_severity": "minor_undisclosed",
         "mode2_severity": "minor_disclosed",
         "mode3_severity": "moderate",

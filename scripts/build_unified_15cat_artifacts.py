@@ -37,6 +37,7 @@ from scripts.analyze_phase_c1_15cat import (
     rate_summary,
     select_primary_lean_repo,
 )
+from src.layer_a_rubric import score_audit_record
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = REPO_ROOT / "artifacts" / "unified_15cat_panel.json"
@@ -193,6 +194,8 @@ def _build_layer_a_section(confirmed_by_id: dict[str, dict[str, Any]]) -> dict[s
                 or (prov.get("layer_a") or {}).get("theorems_compared_file_line_check")
                 or {}
             )
+            holistic_verdict = a["overall_fidelity"]
+            rubric_verdict, rubric_rule = score_audit_record(a)
             records.append(
                 {
                     "arxiv_id": aid,
@@ -211,7 +214,9 @@ def _build_layer_a_section(confirmed_by_id: dict[str, dict[str, Any]]) -> dict[s
                     "commit_short_sha": prov.get("commit_short_sha"),
                     "zenodo_record_id": prov.get("zenodo_record_id"),
                     "lean_toolchain": prov.get("lean_toolchain"),
-                    "overall_fidelity": a["overall_fidelity"],
+                    "overall_fidelity": rubric_verdict,
+                    "overall_fidelity_holistic": holistic_verdict,
+                    "fidelity_rule_id": rubric_rule,
                     "mode1_severity": a["mode1_statement_drift"]["severity"],
                     "mode2_severity": a["mode2_scope_downgrade"]["severity"],
                     "mode3_severity": a["mode3_definition_smuggling"]["severity"],
@@ -232,6 +237,8 @@ def _build_layer_a_section(confirmed_by_id: dict[str, dict[str, Any]]) -> dict[s
         return {
             "count": n,
             "overall_fidelity": dict(sorted(Counter(r["overall_fidelity"] for r in sub).items())),
+            "overall_fidelity_holistic": dict(sorted(Counter(r["overall_fidelity_holistic"] for r in sub).items())),
+            "reconciled_count": sum(1 for r in sub if r["overall_fidelity"] != r["overall_fidelity_holistic"]),
             "mode1_severity": dict(sorted(Counter(r["mode1_severity"] for r in sub).items())),
             "mode2_severity": dict(sorted(Counter(r["mode2_severity"] for r in sub).items())),
             "mode3_severity": dict(sorted(Counter(r["mode3_severity"] for r in sub).items())),

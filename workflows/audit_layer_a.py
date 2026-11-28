@@ -79,6 +79,7 @@ AUDIT_SCHEMA = {
         "mode2_scope_downgrade": MODE_OBJ,
         "mode3_definition_smuggling": MODE_OBJ,
         "mode4_junk_or_vacuity": MODE_OBJ,
+        "headline_scope_restricted": {"type": "boolean"},
         "has_non_vacuity_witnesses": {"type": "boolean"},
         "mathlib_anchoring_quality": {
             "type": "string",
@@ -117,6 +118,12 @@ Your workflow (strictly read-only on local files — do NOT run network calls or
    - **Mode #2 (Scope Downgrading / Headline-to-Certificate Mismatch):** Does Lean check the actual headline theorem in the abstract, or only a special case, weaker constant, or auxiliary lemma? Note whether the gap is prominently disclosed in the abstract/intro (`minor_disclosed`) vs hidden/buried (`moderate`/`severe`).
    - **Mode #3 (Definition Smuggling & Mathlib Anchoring):** Inspect the transitive definitions used in the main theorem signatures. Are they anchored to standard Mathlib objects, or are key mathematical concepts re-defined as custom predicates/structures that could subtly diverge from textbook definitions or make the theorem artificially easy?
    - **Mode #4 (Junk Values & Vacuous Truth):** Check for unguarded division (`1 / 0 = 0`), truncated `Nat` subtraction (`a - b = 0`), empty-type / potentially contradictory hypotheses, and whether the repo includes explicit non-vacuity witnesses (`example : ∃ ...`) or concrete instantiations proving hypotheses are jointly satisfiable.
+5. Assign `headline_scope_restricted` (`true` if disclosed Mode #2 omissions restrict or condition headline theorems—e.g., proving a headline theorem only for a narrow parameter case or conditioning on an unproved external premise—and `false` if all headline theorems are formalized unconditionally at full generality, with any disclosed omissions limited to peripheral remarks, secondary corollaries, or asymptotic runtime complexity).
+6. Assign `overall_fidelity` strictly top-to-bottom under Layer-A Rubric v1.0 (`docs/layer_a_fidelity_rubric.md` / `src/layer_a_rubric.py`):
+   - `material_undisclosed_drift_or_risk`: Any mode is `severe`; OR `mode1 = moderate` paired with systemic undisclosed drift (>= 3 modes at `moderate`, or >= 3 compared theorems with `undisclosed_hypothesis_strengthening` / `undisclosed_conclusion_weakening`) contradicting claimed faithfulness.
+   - `partial_or_weakened_formalization`: Not material drift, AND at least one of Modes #1–#4 is `moderate`.
+   - `mostly_faithful_with_disclosed_gaps`: No `moderate`/`severe` modes, AND at least one of: (a) any `minor_undisclosed` in Modes #1–#4, (b) `mode3 = minor_disclosed`, or (c) `headline_scope_restricted = true`.
+   - `high_faithful`: All four modes in `{none, minor_disclosed}`, `mode3 = none`, zero `minor_undisclosed` flags, and `headline_scope_restricted = false`.
 
 Be fair, precise, and evidence-driven: never invent discrepancies that aren't in the code, and never rubber-stamp a paper without actually reading the Lean theorem signatures and their underlying definitions!"""
 

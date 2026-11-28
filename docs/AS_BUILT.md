@@ -59,6 +59,7 @@ Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
   - `T1`: May 1–19, 2026 (`4,146` unique preprints; `7` `v1` / `11` incl. revisions)
   - `T2`: Nov 1–19, 2026 (`5,303` unique preprints; `68` `v1` / `69` incl. revisions)
 - **Failure-Mode & Authoring Taxonomy:** [`docs/proof-methods.md`](proof-methods.md) (12 failure modes across Layers A/B/C; paradigms `P0`–`P4`; static verification tiers Gold/Silver/Bronze).
+- **Layer-A Fidelity Scoring Rubric:** [`docs/layer_a_fidelity_rubric.md`](layer_a_fidelity_rubric.md) & [`src/layer_a_rubric.py`](../src/layer_a_rubric.py) (reproducible two-layer mapping from Modes #1–#4 severities and headline scope to canonical `overall_fidelity`, preserving raw holistic LLM verdicts for provenance).
 - **4-Way Domain-Role Rubric:** [`docs/track1_4way_coding_rubric.md`](track1_4way_coding_rubric.md) (sequential Gate 1 → Gate 4 assignment: Autoformalization pipelines → Operational system FV → Engineering algorithmic proofs → Pure math / TCS cross-lists).
 - **Eligibility Denominators (`L1`–`L5`):** [`docs/lean_eligibility_plan.md`](lean_eligibility_plan.md) & [`reports/lean_eligibility_analysis.md`](../reports/lean_eligibility_analysis.md).
 - **Operational-FV Scope Boundary:** [`docs/operational_fv_spinoff_brief.md`](operational_fv_spinoff_brief.md) (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL` intentionally deferred to a dedicated spin-off study; `8/8` boundary papers audited in [`reports/track3_operational_fv_pilot.md`](../reports/track3_operational_fv_pilot.md)).

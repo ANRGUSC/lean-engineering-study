@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1",
-  "verification_protocol": "Guided human verification with AI-assisted Lean 4 syntax translation; human annotator directly inspected raw paper quotes, raw Lean source lines at pinned commits, and manuscript wording.",
+  "schema_version": "1.2",
+  "verification_protocol": "Guided human verification with AI-assisted Lean 4 syntax translation; human annotator directly inspected raw paper quotes, raw Lean source lines at pinned commits, and manuscript wording. Canonical overall_fidelity values follow Layer-A Rubric v1.0 (docs/layer_a_fidelity_rubric.md); where reconciled from the raw holistic LLM label, overall_fidelity_holistic is preserved.",
   "records": [
     {
       "slice_id": "2026-11",
@@ -108,7 +108,8 @@
       "annotator_id": "annotator_1",
       "verification_mode": "human_co_reviewed_with_ai_syntax_assist",
       "verified_at": "2026-11-25",
-      "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+      "overall_fidelity": "partial_or_weakened_formalization",
+      "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
       "mode1_severity": "minor_disclosed",
       "mode2_severity": "moderate",
       "mode3_severity": "minor_disclosed",
@@ -120,7 +121,8 @@
         "Lean/WaveCAP.lean:36-41",
         "Lean/README.md:50-83"
       ],
-      "reconciliation_notes": "Confirmed live GitHub HEAD unchanged at e775377. Verified PaperCertificateAxioms.lean:16-45 postulates both cert_arb_dmin_bound and cert_arb_sup_bound_le_eps0 directly and only applies periodic_sup_extends, PaperTheorems.lean:17-47 / PaperAudit.lean:27-52 check exact rational inequalities and the R = -paperBabenkoGOne sign bridge, WaveCAP.lean:36-41 defaults `lake build` to the older N=110 Main.lean, and Lean/README.md:50-83 + paper §4.3.2 candidly disclose the two-axiom trust boundary while leaving the ~12k-line generic analytic library uninstantiated on the N=150 certificate. Tightened main.tex:581 from 'Hilbert-space and Taylor proofs' to 'periodic Hilbert-transform, aliasing, and Taylor proofs' and 'two disclosed monolithic Julia/Arb axioms'."
+      "reconciliation_notes": "Confirmed live GitHub HEAD unchanged at e775377. Verified PaperCertificateAxioms.lean:16-45 postulates both cert_arb_dmin_bound and cert_arb_sup_bound_le_eps0 directly and only applies periodic_sup_extends, PaperTheorems.lean:17-47 / PaperAudit.lean:27-52 check exact rational inequalities and the R = -paperBabenkoGOne sign bridge, WaveCAP.lean:36-41 defaults `lake build` to the older N=110 Main.lean, and Lean/README.md:50-83 + paper §4.3.2 candidly disclose the two-axiom trust boundary while leaving the ~12k-line generic analytic library uninstantiated on the N=150 certificate. Tightened main.tex:581 from 'Hilbert-space and Taylor proofs' to 'periodic Hilbert-transform, aliasing, and Taylor proofs' and 'two disclosed monolithic Julia/Arb axioms'.",
+      "rubric_reconciliation_note": "2026-11-28 Layer-A Rubric v1.0 (Rule R2): reconciled from raw holistic 'mostly_faithful_with_disclosed_gaps' to 'partial_or_weakened_formalization' because mode2_severity is 'moderate' (two monolithic Arb axioms leave the generic analytic library uninstantiated on the N=150 certificate)."
     },
     {
       "slice_id": "2026-11",
@@ -186,7 +188,8 @@
       "annotator_id": "annotator_1",
       "verification_mode": "human_co_reviewed_with_ai_syntax_assist",
       "verified_at": "2026-11-23",
-      "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+      "overall_fidelity": "partial_or_weakened_formalization",
+      "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
       "mode1_severity": "minor_undisclosed",
       "mode2_severity": "moderate",
       "mode3_severity": "none",
@@ -196,7 +199,8 @@
         "lean/Muon/Phase/OmegaMap.lean:801-834",
         "lean/Muon/PowerLaw/Continuum.lean:62-84"
       ],
-      "reconciliation_notes": "Clean-cohort false-negative spot-check: confirmed explicit anti-junk hitting-time guards (phaseOmegaTimesOK / phaseOmegaAttained), verbatim LaTeX-to-Lean assumption anchoring, and Mathlib/alea-foundations grounding. Disclosed ODE-to-stochastic scope boundary was already captured by the auditor. No missed drift found."
+      "reconciliation_notes": "Clean-cohort false-negative spot-check: confirmed explicit anti-junk hitting-time guards (phaseOmegaTimesOK / phaseOmegaAttained), verbatim LaTeX-to-Lean assumption anchoring, and Mathlib/alea-foundations grounding. Disclosed ODE-to-stochastic scope boundary was already captured by the auditor. No missed drift found.",
+      "rubric_reconciliation_note": "2026-11-28 Layer-A Rubric v1.0 (Rule R2): reconciled from raw holistic 'mostly_faithful_with_disclosed_gaps' to 'partial_or_weakened_formalization' because mode2_severity is 'moderate' (deterministic ODE phase diagram vs. stochastic trajectories)."
     },
     {
       "slice_id": "2026-11",
@@ -232,7 +236,8 @@
       "annotator_id": "annotator_1",
       "verification_mode": "human_co_reviewed_with_ai_syntax_assist",
       "verified_at": "2026-11-23",
-      "overall_fidelity": "mostly_faithful_with_disclosed_gaps",
+      "overall_fidelity": "high_faithful",
+      "overall_fidelity_holistic": "mostly_faithful_with_disclosed_gaps",
       "mode1_severity": "minor_disclosed",
       "mode2_severity": "minor_disclosed",
       "mode3_severity": "none",
@@ -242,7 +247,8 @@
         "BetheGeometry/Response/TheoremC.lean:48-120",
         "BetheGeometry/Response/SurfaceGenusHomology.lean:19-86"
       ],
-      "reconciliation_notes": "Clean-cohort false-negative spot-check: confirmed forbidden-minor equivalence (theoremB_smooth_simple), explicit bipartite cubic graph construction + matching Θ(log(g+1)) vertex bounds (theoremC_genus, theoremC_minVertices), and homological grounding of SurfaceGenusWitness proving genuine 2-manifold with rational Betti numbers (1, 2g, 1). No missed drift found."
+      "reconciliation_notes": "Clean-cohort false-negative spot-check: confirmed forbidden-minor equivalence (theoremB_smooth_simple), explicit bipartite cubic graph construction + matching Θ(log(g+1)) vertex bounds (theoremC_genus, theoremC_minVertices), and homological grounding of SurfaceGenusWitness proving genuine 2-manifold with rational Betti numbers (1, 2g, 1). No missed drift found.",
+      "rubric_reconciliation_note": "2026-11-28 Layer-A Rubric v1.0 (Rule R4): reconciled from raw holistic 'mostly_faithful_with_disclosed_gaps' to 'high_faithful' because all four modes are none/minor_disclosed, mode3 is none, 5/5 headline theorems are faithful at full generality, and all omissions are secondary corollaries/examples."
     },
     {
       "slice_id": "2026-11",
