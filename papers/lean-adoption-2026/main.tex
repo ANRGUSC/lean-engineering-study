@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,tabularx,graphicx,amsmath,xcolor,hyperref,enumitem,float}
+\usepackage{lmodern}
+\usepackage[numbers,sort&compress]{natbib}
+\graphicspath{{../shared/figures/}}
+\definecolor{ink}{HTML}{173C50}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\usepackage{titlesec}\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-1.5em}\textbf{Lean Adoption in Engineering Research}\\[5pt]\large A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts}
+\author{Scott Moeller \quad Bhaskar Krishnamachari\\\small Autonomous Networks Research Group, University of Southern California}
+\date{November 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+\begin{abstract}
+Mathematical models and proofs underpin much of theoretical engineering research. Recent advances in machine-checked proofs, particularly with Lean and AI-assisted proof construction, raise the question of how this practice is spreading from mathematics into engineering. We examine 12,613 arXiv preprints across 15 engineering and applied-theory categories in three matched 19-day windows. The share reporting a Lean proof at first submission rose from zero in November 2025 to 0.17\% in May 2026 and 1.28\% in November 2026. Among November papers estimated to contain original mathematical theorems, adoption was 3.32\%, with substantial differences across fields. Most adopters wrote their mathematical arguments before formalizing them, and 55 of 68 disclosed AI assistance. In selected theorem comparisons across 22 engineering repositories, AI reviewers found no substantial unreported change to the claims examined, but identified gaps in coverage in 21 repositories. Of 23 compact standalone repositories, 18 built as distributed; four of those builds depended on nonstandard axioms or proof placeholders. Our findings distinguish the adoption of machine-checked mathematics from the fidelity, completeness and reproducibility of the proofs that accompany engineering papers.
+\end{abstract}
+\section{Why study Lean in engineering?}
+A substantial part of engineering research involves developing mathematical models of systems and analyzing their properties. In control theory, for example, researchers prove that an equilibrium is stable; in communications they establish bounds on achievable rates or decoding errors; and in optimization they derive guarantees on the convergence of algorithms. Papers in these areas routinely present theorems, propositions and lemmas, with proofs that readers and referees examine to determine whether the conclusions follow from the stated assumptions.
+
+Recent advances in formal mathematics offer another way to check these arguments. In Lean, authors express mathematical statements and their proofs in a language that a computer can check. Lean's kernel verifies that a formal proposition follows from its assumptions, and its community library, Mathlib, provides a growing collection of previously checked results. AI-assisted proof construction is making formalization increasingly practical. These developments are having an impact on mathematical research. We ask how far the same methodology has reached theoretical engineering research.
+
+Adoption is only one part of the question. Suppose an engineering paper proves convergence of an algorithm under certain assumptions, but its Lean counterpart assumes convergence and establishes a further property of the limit. The formal result may be correct without establishing the original guarantee. A reader needs to know both what has been proved and whether the public proof can be checked independently. We therefore study the relationship between papers and their formal artifacts as well as the prevalence of Lean itself.
+
+We collect original paper-level and repository-level measurements across three submission windows, estimate the population of papers containing mathematical proofs, and attempt to rebuild published Lean projects. The companion repository~\cite{moeller2026replication} documents the individual records and replication procedures. Our five research questions are:
+\begin{enumerate}[label=RQ\arabic*.,nosep]
+\item How rapidly is Lean adoption growing?
+\item Which fields adopt Lean, and how does adoption vary among papers containing mathematics that could be formalized?
+\item How do authors combine mathematical writing, Lean and AI?
+\item Can readers rebuild the proofs and inspect their assumptions?
+\item How closely do formal statements correspond to manuscript claims, and which claims are left outside the formalization?
+\end{enumerate}
+
+The contributions of this study are a version-aware longitudinal dataset, estimates of adoption among mathematically eligible papers, controlled repository-build experiments, and comparisons of formal and informal theorem statements. Human review provides additional checks on the classification and selected theorem comparisons. We distinguish throughout between verifying a mathematical statement, establishing its correspondence to a paper, and understanding its proof.
+\section{Background and related work}
+Lean 4 combines a programming language and a dependent-type proof checker \cite{demoura2021lean4}. Progress in formal mathematics depends in part on the availability of reusable mathematical definitions and theorems, and in part on tools that help researchers construct proofs. Recent work addresses the translation of informal mathematical arguments into Lean, including ProofBridge \cite{proofbridge2025} and Paper2Lean \cite{arxiv2611_26272}. The latter applies automated formalization to published optimization papers, an area of direct interest to engineering.
+
+A complementary line of work concerns the relationship between a formal proof and its written explanation. LeanArchitect \cite{zhu2026leanarchitect} connects mathematical exposition to Lean declarations and their dependencies. Lean Atlas \cite{leanatlas2026} addresses the organization and inspection of large formal developments. Bastounis et al. \cite{bastounis2026navier} show why a compiling formalization need not faithfully translate the original mathematical argument. These studies motivate our distinction between checking a proof and checking its correspondence to the paper. Our contribution is to measure how engineering researchers are using these methods and to examine the artifacts they release, rather than to compare the performance of proving systems.
+\section{Data and methods}
+\subsection{Which papers did we count?}
+We examined first submissions during November 1--19, 2025, May 1--19, 2026, and November 1--19, 2026. The 15 categories in Table~\ref{tab:fields} include the entire electrical engineering and systems science (eess) archive and adjacent applied-theory fields. We retained cross-listed papers but counted each once in pooled results. We did not attempt a census of dedicated programming languages, software, hardware or database verification venues, or of all machine-learning theory (cs.LG is largely empirical and was outside the tractable census). Dedicated formal logic (cs.LO) and general numerical analysis (math.NA) were excluded from the engineering-focused frame, while cross-lists were retained. A November metadata probe of math.NA found 446 papers, 354 new to our corpus, and no new engineering Lean contribution among four strong metadata hits.
+
+A paper counted as an adopter if it reported producing a Lean proof, whether for a new result or an existing theorem. Merely citing Lean did not qualify. We retrieved full text for 12,564 of 12,613 papers (99.61\%). Searches of titles and abstracts alone identified 34 strong signals; full-text screening found 117 candidates. We inspected linked materials and used language models to classify candidates, yielding 75 first-submission adopters. Seven more papers introduced Lean in later revisions. Historical counts were based on the first version, not the latest revision; the latter would attribute later formalizations to earlier dates. The OAI-PMH harvest used an unbounded upper date and filtered on first-submission timestamps: a historical upper bound on revision datestamps would have omitted 1,136 (35.9\%) November 2025 papers and 1,301 (31.4\%) May 2026 papers.
+
+To check for missed uses, we sampled 250 November papers with GitHub links that the search had passed over, inspecting 410 repositories. None yielded an additional contribution; 243 papers had an accessible repository. The one-sided 95\% upper bound on the missed-contribution proportion in the sampled stratum is 1.19\% (1.23\% among accessible cases). A separate metadata check of 125 papers without GitHub links found no further signal. These checks do not establish that every Lean contribution was captured.
+
+We assign the first applicable role, based on the primary scientific target, in this order: automated formalization systems targeting external problems; operational verification of software or systems; mathematical guarantees for engineering algorithms or physical systems; and pure mathematics or theoretical computer science. A paper near a boundary is marked as such. This matters because a paper appearing in an engineering category need not be about an engineering algorithm.
+\subsection{How were workflows and verification tiers classified?}
+We first ask when the formal proof enters the research process. Authors may develop the informal argument and then formalize it (paper-first, P1), or write the Lean proof before the exposition (Lean-first, P2). A synchronized blueprint (P3) links the evolving paper and formal declarations. In a pinned-specification workflow (P4), the target statement is fixed before proof search. We use P0 when the workflow cannot be determined.
+
+We also ask what evidence an author provides that readers can check the proof. Lean allows unfinished proofs to be marked with \texttt{sorry}, and authors can introduce additional axioms. The tactic \texttt{native\_decide} delegates computation to compiled code, extending the trusted computing base. In this study, the standard axiom set is \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+For static inspection, we use three verification tiers. Gold denotes a public formalization of main results, with audit evidence and no detected nonstandard dependencies at checked endpoints. Silver denotes a public but partial or basic formalization. Bronze denotes insufficient evidence or unresolved verification concerns. We separately record flags for incomplete coverage, custom definitions not tied to standard mathematics, nonstandard assumptions, unsafe constructs, size above 20,000 lines, and insufficient information to check the artifact. These labels summarize evidence available before running the builds; they are not guarantees of correctness.
+\subsection{How was mathematical eligibility estimated?}
+A robotics paper reporting experiments on a new robot may have no theorem to formalize, whereas a control paper establishing stability may contain several. Comparing adoption across fields without accounting for this difference can be misleading. We therefore examined the structure of November papers and classified a stratified sample of 439 unique papers. The full-text parser classified 1,969 as having formal theorem/proof structure, 1,889 as having weaker mathematical signals and 1,435 as having no formal claims. Reviewers then distinguished five kinds of papers: mathematics judged tractable with current Lean and Mathlib (L1); mathematics at the library's frontier (L2); operational specifications (L3); heuristic or numerical work (L4); and empirical or survey work (L5). The estimates account for the sampling design. Positive controls with Lean status hidden included all 82 confirmed contributions across the study; the relevant mathematical and operational controls were classified into the expected broad groups.
+
+We sampled 30 draws per category across three structural strata using Neyman allocation (450 draws, 439 unique papers). Category estimates use finite-population post-stratification and Beta-binomial intervals; pooled estimates use inclusion-probability weighting and 2,000 stratified bootstrap replicates. Of sampled papers in the formal stratum, 167/190 (87.9\%) were theorem-bearing. The corresponding weak and no-formal-claims strata were 93.1\% and 95.0\% heuristic or empirical, respectively.
+\subsection{How were builds and theorem comparisons performed?}
+We attempted all 23 standalone repositories with fewer than 15,000 paper-owned lines, across all roles. Larger repositories and small subpackages embedded in larger projects were excluded. Dependencies were prepared separately, and untrusted builds ran in isolated, network-disabled containers. For successful builds, we traced the transitive axiom dependencies of exported theorems.
+
+We used AI reviewers to compare principal manuscript theorems with their formal declarations, tracing definitions and assumptions. The audit covered 22 inspectable engineering algorithmic repositories (19 November, three May), two automated formalization systems and three mathematics/theoretical CS cross-lists. All 274 cited source ranges were checked for existence at the recorded snapshots. This verifies provenance, not the mathematical correctness of every review judgment.
+
+The comparisons examined changes in hypotheses or conclusions (statement drift), omitted claims (scope), custom definitions, degenerate or inconsistent assumptions (vacuity), explicit examples satisfying assumptions (witnesses), and reliance on standard Mathlib definitions (anchoring). Reviewers recorded severity and whether differences were disclosed. Overall verdicts are qualitative: highly faithful indicates close correspondence of inspected central results; mostly faithful indicates substantial correspondence with remaining differences; partial indicates important restrictions or omitted components; material undisclosed drift indicates a consequential unreported change in a claim. The overall verdicts are qualitative reviewer assessments; a deterministic rule for combining dimension-level ratings was not established.
+\section{How reliable are our measurements?}
+A human reviewer, blinded to the AI classifications, independently classified 30 screened candidates: 16 contributions, ten citation-only cases and four false positives. Agreement on inclusion was 30/30 (Cohen's $\kappa=1$). Agreement on finer attributes was lower. Among the 16 agreed contributors, exact agreement was 68.8\% for verification tier, 62.5\% for workflow and AI disclosure, and 43.8\% for the initial three-way role taxonomy. Conditional Cohen's $\kappa$ values were 0.506, 0.278, 0.165 and 0.217, respectively. The disagreements revealed that the abbreviated reviewer kit omitted some relevant evidence and that the initial role definitions and one tier classification required clarification. The revised role taxonomy has not yet received independent dual-rater validation.
+
+A guided human co-review examined 11 semantic audits: six named critiques and five spot-checks of large projects judged faithful. The human inspected manuscript text and pinned Lean lines with AI syntax explanations; one critique was narrowed and another clarified. No missed material drift was identified in the five spot-checks. This is useful corroboration, but is not a blinded independent Lean-expert audit of every theorem. The role and eligibility judgments, semantic comparisons and missing repositories remain sources of uncertainty.
+
+\section{Results}
+\subsection{RQ1: How quickly did adoption grow?}
+\begin{table}[!ht]\centering\small
+\caption{First-submission counts and rates in the three windows. Revised counts are shown separately.}\label{tab:time}
+\begin{tabular}{lrrr}\toprule & Nov. 2025 & May 2026 & Nov. 2026\\\midrule
+Unique preprints &3,164&4,146&5,303\\
+Lean contributions &0&7&68\\
+Share &0.00\%&0.17\%&1.28\%\\
+Including later revisions &2&11&69\\
+Engineering algorithmic proofs &0&3&26\\
+Excluding borderline engineering cases &0&1&20\\
+Pure math / theoretical CS &0&3&35\\
+Operational system verification &0&1&4\\
+Autoformalization systems &0&0&3\\
+Lean full-text candidates &4&24&89\\
+Other verification-tool mentions &39&47&55\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{fig_trajectory.pdf}\caption{First-submission adoption and full-text mentions of other verification tools. The latter are not confirmed contributions.}\label{fig:trajectory}\end{figure}
+The overall rate rose 7.6-fold between May and November 2026. The 95\% Wilson intervals were 0.08--0.35\% and 1.01--1.62\%, respectively; the one-sided upper bound for the zero count in November 2025 was 0.09\%. Yet even in the most recent window fewer than two in a hundred submissions reported a Lean proof.
+
+More than half of the 68 November adopters were mathematics or theoretical CS cross-lists. Engineering algorithmic proofs grew from three to 26 (0.07\% to 0.49\%), a 6.77-fold rate increase. Excluding borderline cases leaves one and 20, respectively. The other roles grew more modestly or appeared for the first time. Seven retroactive additions (two from the first window, four from the second, one from the third) show another way formalization is entering research: authors are returning to existing papers.
+
+For comparison, full-text mentions of other verification tools, including Isabelle, Rocq/Coq, TLA+ and SMT solvers, went from 1.23\% to 1.13\% to 1.04\%. Lean candidates rose from 0.13\% to 0.58\% to 1.68\%. Only Lean candidates underwent the full contribution-level review, so this comparison concerns mentions, not verified adoption rates of competing tools.
+\subsection{RQ2: Where is Lean being used?}
+\begin{table}[!ht]\centering\small
+\caption{November 2026 adoption by category. Engineering counts exclude the other three roles, but include borderline engineering cases. Cross-listed papers appear in each applicable row.}\label{tab:fields}
+\begin{tabular}{lrrrr}\toprule Field & Papers & Lean & Share & Eng. proofs\\\midrule
+Game theory (cs.GT)&166&15&9.04\%&4\\
+Dynamical systems (math.DS)&360&14&3.89\%&2\\
+Optimization and control (math.OC)&724&19&2.62\%&13\\
+Distributed computing (cs.DC)&335&6&1.79\%&0\\
+Information theory (cs.IT)&338&6&1.78\%&4\\
+Cryptography and security (cs.CR)&629&7&1.11\%&3\\
+Fluid dynamics (physics.flu-dyn)&278&2&0.72\%&1\\
+Systems and control (eess.SY)&738&3&0.41\%&2\\
+Signal processing (eess.SP)&462&0&0&0\\
+Performance and queueing (cs.PF)&94&0&0&0\\
+Robotics (cs.RO)&1,159&0&0&0\\
+Networking (cs.NI)&196&0&0&0\\
+Image and video (eess.IV)&175&0&0&0\\
+Computational engineering (cs.CE)&146&0&0&0\\
+Audio and speech (eess.AS)&134&0&0&0\\\midrule
+Deduplicated total&5,303&68&1.28\%&26\\\bottomrule\end{tabular}\end{table}
+Game theory and dynamical systems have the highest raw rates, but most of their adopters are mathematics or theoretical CS papers. Optimization and control has the largest number of engineering algorithmic contributions (13). By rate, game theory leads (2.41\%), followed by optimization and control (1.80\%) and information theory (1.18\%). All six distributed computing contributions concern theoretical CS (five) or operational database verification (one).
+
+Across all three windows, the complete eess archive contained 3,558 unique papers and five adopters. Outside systems and control, just one of 1,958 papers reported Lean (a May signal-processing paper). Robotics, networking, image/video, computational engineering and audio/speech had no detected contribution in any window. Performance and queueing had no first-submission adopter but one later revision.
+\subsubsection*{Are there fewer proofs to formalize in some fields?}
+An estimated 34.6\% of November papers contain original mathematical theorems (95\% CI 31.9--37.6\%): 26.9\% in L1 and 7.8\% in L2 (rounding explains the difference). Another 2.5\% concern operational specifications, 15.0\% are heuristic/numerical and 47.9\% empirical/survey. Matching adopters to the appropriate group gives the rates in Table~\ref{tab:elig}.
+\begin{table}[!ht]\centering\small
+\caption{Estimated November eligibility and matched adoption. Denominators are estimates; intervals incorporate sampling uncertainty.}\label{tab:elig}
+\begin{tabular}{lrrr}\toprule Group & Estimated papers & Adopters & Rate (95\% CI)\\\midrule
+Theorem-bearing (L1+L2)&1,837&61&3.32\% (2.4--4.6)\\
+Lean-amenable math (L1)&1,426&49&3.44\% (2.4--5.1)\\
+Library-frontier math (L2)&412&12&2.92\% (1.3--6.9)\\
+Lean-amenable + operational (L1+L3)&1,557&53&3.40\% (2.4--5.0)\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_eligibility_adjusted_adoption.pdf}\caption{Estimated eligibility composition and adoption conditional on theorem-bearing mathematics, with propagated 95\% intervals.}\label{fig:eligibility}\end{figure}
+Distributed computing rises to 8.1\% among theorem-bearing papers (95\% CI 2.3--15.3\%), and fluid dynamics to 8.6\% (1.4--21.1\%), though the latter rests on only two adopters and a small estimated denominator. These rates include mathematical cross-lists, not just engineering algorithmic proofs.
+
+The most striking contrast is between robotics, image/video and audio/speech, where relatively few papers appear mathematically eligible, and systems/control and signal processing, where approximately 290 and 124 papers respectively were judged Lean-amenable. Only three adopters appeared in the former and none in the latter (signal processing's L1 upper interval bound is 2.8\%). Differences in research composition thus offer a plausible explanation for some zeros but not the whole pattern. The data do not establish why individual researchers choose not to formalize.
+
+Library maturity matters too: an estimated 58.5\% of dynamical-systems papers fall in L2, and eight of its 14 adopters were classified there. Frontier mathematics is not impossible to formalize, but may demand more infrastructure, especially for PDEs, stochastic calculus and infinite-dimensional analysis.
+\subsubsection*{What do other publication channels tell us?}
+We also searched bibliographic records from January 1, 2025 through November 25, 2026. None of 7,849 TechRxiv and 2,662 engrXiv records was confirmed as using Lean through the queried terms. OpenAlex returned 235 Mathlib-matching works in 2025 and 3,632 in 2026, with 55 of the combined 3,867 classified as engineering (1.42\%). Of these, 17 had arXiv versions; 32 of the other 38 were Zenodo deposits. No peer-reviewed IEEE, ASME or Automatica journal article appeared in that off-arXiv subset. These metadata-based checks are consistent with the narrow adoption observed on arXiv, but cannot rule out formalizations unmentioned in indexed records.
+\subsection{RQ3: How are authors writing formal proofs?}
+In 48 of 68 November papers (70.6\%), authors developed their mathematical argument first and formalized it afterward. Seven froze the formal target statement before proof search; one used a synchronized blueprint linking paper and Lean; and 12 provided too little information to determine the workflow. None was classified as Lean-first in November, although one May paper was. All seven pinned-specification projects met the study's highest static verification tier, a small observational association rather than evidence of causation.
+
+Fifty-five November papers (80.9\%) disclosed AI assistance, compared with three of seven in May. Eighteen of 26 engineering algorithmic papers disclosed AI use. The remaining 13 November papers did not specify the method, so we cannot determine how their proofs were produced.
+
+The growth in adoption has been accompanied by a growth in the amount of formal code that readers may need to inspect. Across five inspectable May projects the median was 749 nonempty paper-owned Lean lines; across 51 November artifacts it was 34,579. Engineering algorithmic medians increased from 611 (two projects) to 14,953 (19). The November total was 8.14 million lines, of which 83.4\% belonged to mathematical/theoretical CS projects and 10.4\% to autoformalization systems. Engineering algorithmic projects contributed about 487,000 lines. Counts exclude vendored libraries, unrelated monorepo components and scratch logs. Line count measures the size of an artifact, not mathematical complexity or quality. The increase raises a question for future work: is the effort needed to generate formal proofs falling faster than the effort needed to understand and inspect them?
+
+Static inspection classified 36 November papers as Gold, 10 as Silver and 22 as Bronze. Common flags were more than 20,000 lines (26 papers), insufficient information to check the artifact (24), incomplete scope (23), nonstandard assumptions or placeholders (seven), and metaprogramming/unsafe constructs (two).
+Of the 68 November papers, 51 had scanned artifacts; 17 did not (nine without an artifact, six broken links, two unreachable hosts). Among engineering papers, 18/26 were paper-first, 13/26 Gold, 4/26 Silver, 9/26 Bronze and 11/26 flagged for process opacity.
+\subsection{RQ4: Can readers rebuild the proofs?}
+\begin{table}[!ht]\centering\small
+\caption{Build outcomes for 23 compact repositories.}\label{tab:builds}
+\begin{tabularx}{\linewidth}{Xr}\toprule Outcome & Projects\\\midrule Built as distributed; standard axioms only&14\\Built as distributed; nonstandard assumptions or placeholders&4\\Built after supplying missing project configuration; standard axioms only&3\\Could not build: stale import or missing local dependencies&2\\\midrule Total&23\\\bottomrule\end{tabularx}\end{table}
+Most compact repositories could be rebuilt without modifying their project configuration. Eighteen built as distributed (78.3\%): eight of 11 engineering projects, three of three operational projects and seven of nine mathematical/theoretical CS projects. The checks covered 5,259 theorems, or 5,339 including the three repaired configurations. Median build time was 69.1 seconds, with a range from 11.2 seconds to 26 minutes. Nineteen pinned repositories used 16 different Lean versions. Eleven of 12 compact Gold projects built as distributed, and all 11 used only standard axioms; the remaining Gold project passed after configuration was supplied.
+
+Even when a repository builds, its theorems may depend on assumptions beyond the standard axioms described in Section 3. All four successful builds with nonstandard dependencies had already been flagged statically. In these builds we found nonstandard transitive dependencies: nine of 570 theorems depending on a placeholder in one project; 11 custom axioms in an operational certificate project; four custom numerical axioms in the water-wave project; and 32 \texttt{native\_decide}-related axioms in a theoretical CS project. The last mechanism delegates computation to compiled code and extends the trusted computing base. No such use was detected in the 11 compact engineering projects. The five initial build failures were attributed to packaging or dependency problems, rather than a detected error in a mathematical proof; the two unresolved repositories remain unverified.
+\subsection{RQ5: What part of a paper does Lean verify?}
+\begin{table}[!ht]\centering\small
+\caption{Semantic review of the 19 November engineering algorithmic repositories, using the audit verdicts.}\label{tab:semantic}
+\begin{tabular}{lr}\toprule Verdict & Projects\\\midrule Highly faithful&7\\Mostly faithful&8\\Partial&4\\Material undisclosed drift&0\\\bottomrule\end{tabular}\end{table}
+In the principal theorems examined across 22 engineering repositories, AI reviewers found no substantial unreported changes to theorem statements. However, 21 repositories left some claims outside the formalization. Fifteen made strong use of standard Mathlib definitions, and 13 included explicit examples or witnesses showing that assumptions can be satisfied. This contrast between statement fidelity and coverage is important: checking a central inequality may establish much of the mathematical contribution without verifying all of its applications or computational guarantees.
+
+\textbf{A faithful theorem.} Nan and Kroer study two players alternating strategy updates in a zero-sum game. Their theorem gives a logarithmic bound on combined regret. Reviewers found that the inspected constants matched between the paper and Lean (\arx{2611.05243}~\cite{arxiv2611_05243}). The result illustrates the value of checking the precise quantitative claim, not merely a qualitatively similar statement.
+
+\textbf{A partial formalization.} The audit of Chiesa and colleagues (\arx{2611.15128}~\cite{arxiv2611_15128}) recorded minor undisclosed statement differences and moderate scope gaps. Other gaps across the corpus included runtime bounds, numerical stopping tolerances, PDE premises and reductions from an engineering problem to a formal certificate.
+
+\textbf{A checked algebraic core without the full application.} A streaming ridge-regression study (\arx{2611.14586}~\cite{arxiv2611_14586}) proves an abstract regret template without instantiating the full multidimensional squared-loss problem, uses a two-point rather than general Hedge convexity result, and omits a contraction bound.\footnote{Zenodo 23768172: Core.lean:127--132,354--363; Hedge.lean:80--81,248--252; Ogd.lean:301--304; BoxD.lean:171--181.} Its repository builds without placeholders or custom axioms. The successful kernel check establishes the abstract results that were formalized, not their full application in the manuscript.
+
+\textbf{A numerical result with external assumptions.} A water-wave study (\arx{2611.07395}~\cite{arxiv2611_07395}) contains formal analytic developments but relies on disclosed Julia/Arb numerical certificate axioms.\footnote{Commit e775377: PaperCertificateAxioms.lean:16--45; PaperTheorems.lean:17--47; WaveCAP.lean:36--41.} A reader needs to evaluate those assumptions separately from the checked analysis.
+
+\textbf{When the formal statement changes.} Paper2Lean (\arx{2611.26272}~\cite{arxiv2611_26272}) formalized 20 published optimization papers. Reviewers found material discrepancies in its released snapshot, including (in an item rated 11/11 faithful in Paper2Lean's own Table 1) an extra global Lipschitz hypothesis in a Moudafi--Oliny result, an added finite-dimensional restriction in a G\"{u}ler theorem, and a monotonicity statement without the corresponding convergence conclusion in an Attouch--Adly result. In an Abbas--Attouch declaration, weak convergence is assumed rather than derived; Lean proves the upgrade to strong convergence. A reader relying on the original starting assumptions must also establish weak convergence. These findings concern the inspected declarations at commit 1bde49b, not every theorem in the project.\footnote{Moudafi\_Oliny/items/thm\_1.lean:1500 vs. def\_5.lean:28--29; AbbasDynamical2015/items/rem\_3.lean:33--57; Guler\_1992/items/thm\_3.lean:45--46; Attouch\_Adly/items/thm\_9.lean:11--19.}
+
+Paper2Lean was the only project among the 27 audited repositories flagged for material undisclosed drift. LongTails~\cite{arxiv2611_13872}, the other audited automated research system, was rated highly faithful. One bulk translation project cannot establish that author-led formalization is generally more reliable than automated translation.
+
+The two engineering repositories accompanying papers that already reported Lean at first submission in May were rated partial or weakened~\cite{arxiv2605_14610,arxiv2605_02856};\footnote{Snapshots: 2605.14610 v5, commit 69788a9; 2605.02856 v2, commit 915da15.} a later revision of the Muon paper~\cite{arxiv2605_09552} had stronger library grounding. The May sample is too small for a reliable conclusion about improvement over time. A pinned specification can prevent changing a proof target, but cannot guarantee that the target includes every claim: one matrix-refreshing project proved exact correctness internally but did not expose it in the comparator-checked main interface (\arx{2611.04876}~\cite{arxiv2611_04876}).\footnote{Commit 7da3e11: version-1.0/lean/Compiler.lean:1936--1978.}
+\subsection{What changes when Lean verifies a system?}
+Our census also captured eight operational verification papers including revisions. Four had inspectable repositories. Two intentionally avoided Mathlib and modeled state machines in Lean Core, showing why reliance on Mathlib is not an appropriate universal quality criterion. All eight had a gap between the verified model and a deployed implementation, and unproved environment, fault or oracle assumptions; four lacked mechanized Lean liveness, five had extraction, monitoring or cross-kernel trust gaps, and three had maintenance concerns.
+
+One certificate project (\arx{2605.16407}~\cite{arxiv2605_16407}) contained 18 declared custom axioms, of which 11 were found in exported theorem dependencies. Reviewers identified an inconsistent inner-product axiom lacking a length-equality guard.\footnote{Commit 8e5b718: Certificate.lean:31--33; Basic.lean:17,29--32.} This illustrates why a build and even a large number of checked theorems cannot substitute for inspection of assumptions. Conversely, DBLog~\cite{arxiv2611_10810} and TrustBound~\cite{arxiv2611_19551} built with only standard axioms while still verifying abstract models rather than production implementations. A dedicated study of operational verification should focus on refinement from model to implementation.
+\section{Discussion and conclusions}
+\subsection{Limitations}
+The three short time windows limit what we can infer about longer-term adoption. Our corpus does not comprehensively cover journals or ML theory, and the external searches rely on metadata. The build experiments exclude larger repositories. We did not independently replay proofs with alternative kernels or execute comparator checks ourselves. Eligibility is estimated only for November. The zero observed material-drift count is not a guarantee that the underlying rate is zero.
+Three engineering repositories could not be inspected because of inaccessible or broken links. All AI classification and semantic auditing used one model family, limiting evidence of cross-model robustness.
+\subsection{Implications}
+Our findings suggest three practical steps. First, state exactly which manuscript claims are formalized, with links from each theorem to its Lean declaration and explicit notes about omitted complexity, reductions or numerical assumptions. Second, provide a reproducible build with pinned toolchain and dependencies, together with an audit of transitive axioms. Third, when AI performs proof search, keep the intended specification fixed and independently review its correspondence to the paper. Synchronized blueprints may help maintain that correspondence as both artifacts evolve.
+
+Taken together, the findings show that machine-checked proofs are beginning to accompany theoretical engineering papers, but adoption differs widely even among fields with mathematical results to formalize. The next challenge is to make clear which guarantees have been checked and to enable others to reproduce those checks.
+
+There remains a question beyond checking: does access to Lean help a reader understand mathematics? Consider the alternating mirror-descent proof. A reader can verify the logarithmic regret bound and still be unable to explain why alternating updates matter. A reader study could compare the published argument, the Lean development, and an explanation linked to individual Lean lemmas, asking readers what fails if both players update simultaneously. Such a study would distinguish mathematical understanding from verification.
+
+
+\section*{Data, code and AI use}
+The replication package comprises the full 82-paper ledger, scripts, sampling rules, per-repository profiles, source-line audits, build logs, human annotations and figure-generation code. The planned release licenses are MIT for code and CC-BY-4.0 for curated metadata and annotations. Raw third-party repository clones and ephemeral caches are excluded. The full dataset, paper-level bibliography, repository-level build results, detailed theorem comparison matrix, experimental parameters and AI audit records are provided in the companion repository~\cite{moeller2026replication} at \url{https://github.com/ANRGUSC/lean-engineering-study} (archival DOI pending).
+
+The study used deterministic scripts for harvesting, screening, static profiling, sampling, builds and numerical checks. Gemini 4 Hydrogen (High) was used for contribution and eligibility classification and Extra High for semantic audits; Gemini 4 Neon (High) assisted with code, syntax translation and manuscript drafting. Astra 6.2 assisted with editorial revision of the manuscript. The detailed execution settings and prompts are part of the replication materials. The authors retain responsibility for the claims.
+
+\begingroup
+\small
+\setlength{\bibsep}{2pt}
+\bibliographystyle{unsrtnat}
+\bibliography{../shared/references}
+\endgroup
+\end{document}

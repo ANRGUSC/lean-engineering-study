@@ -22,7 +22,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BIB = REPO_ROOT / "papers" / "shared" / "references.bib"
-DEFAULT_TEX = REPO_ROOT / "papers" / "arxiv-empirical" / "main.tex"
+DEFAULT_TEX = REPO_ROOT / "papers" / "lean-adoption-2026" / "main.tex"
 
 PLACEHOLDER_AUTHOR_PATTERNS = (
     re.compile(r"\bauthors?\b", re.IGNORECASE),
@@ -167,7 +167,10 @@ def _surname(name: str) -> str:
 
 
 def check_offline_hygiene(
-    entries: list[BibEntry], tex_paths: list[Path]
+    entries: list[BibEntry],
+    tex_paths: list[Path],
+    *,
+    allow_uncited: bool = True,
 ) -> list[str]:
     errors: list[str] = []
     keys = {e.key for e in entries}
@@ -199,11 +202,13 @@ def check_offline_hygiene(
         cited: set[str] = set()
         for tp in tex_paths:
             cited |= extract_tex_citations(tp.read_text(encoding="utf-8"))
+        if not cited:
+            errors.append("No \\cite{...} keys found in provided LaTeX source(s).")
         missing = sorted(cited - keys)
         uncited = sorted(keys - cited)
         if missing:
             errors.append(f"Cited in LaTeX but missing from BibTeX: {missing}")
-        if uncited:
+        if uncited and not allow_uncited:
             errors.append(f"Present in BibTeX but uncited in LaTeX: {uncited}")
 
     return errors
@@ -281,6 +286,11 @@ def main() -> None:
         help="LaTeX file(s) to cross-check citations against (pass empty to skip).",
     )
     ap.add_argument(
+        "--strict-uncited",
+        action="store_true",
+        help="Also fail if shared BibTeX contains entries not cited by --tex.",
+    )
+    ap.add_argument(
         "--live",
         action="store_true",
         help="Also verify every arXiv eprint against live export.arxiv.org API.",
@@ -290,7 +300,13 @@ def main() -> None:
     bib_text = args.bib.read_text(encoding="utf-8")
     entries, parse_errors = parse_bib(bib_text)
     errors = list(parse_errors)
-    errors.extend(check_offline_hygiene(entries, [p for p in args.tex if p.is_file()]))
+    errors.extend(
+        check_offline_hygiene(
+            entries,
+            [p for p in args.tex if p.is_file()],
+            allow_uncited=not args.strict_uncited,
+        )
+    )
 
     arxiv_count = sum(1 for e in entries if e.fields.get("eprint"))
     if args.live:

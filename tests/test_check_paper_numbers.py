@@ -27,11 +27,10 @@ def test_repo_paper_numbers_pass_consistency_gate() -> None:
     assert errors == [], "Unexpected numeric or style drift:\n" + "\n".join(errors)
     assert stats["total_papers"] == 12613
     assert stats["t2_confirmed_v1"] == 68
-    assert stats["t2_scanned_owned_repos"] == 51
-    assert stats["inventory_eng_rows"] == 34
-    assert stats["master_ledger_rows"] == 82
+    assert stats["t2_eng_alg_v1"] == 26
     assert stats["sandbox_repos"] == 23
     assert stats["layer_a_audited"] == 27
+    assert stats["tables_verified"] == 5
 
 
 def test_detects_numeric_table_ci_loc_and_schema_drift(tmp_path: Path) -> None:
@@ -40,8 +39,9 @@ def test_detects_numeric_table_ci_loc_and_schema_drift(tmp_path: Path) -> None:
     tex = DEFAULT_TEX.read_text(encoding="utf-8")
     mutated = (
         tex.replace("12,613", "12,999")
-        .replace(r"[1.01\%, 1.62\%]", r"[1.05\%, 1.69\%]")
-        .replace("28,043", "27,000")
+        .replace(r"1.01--1.62\%", r"1.05--1.69\%")
+        .replace("Built as distributed; standard axioms only&14", "Built as distributed; standard axioms only&13")
+        .replace("Highly faithful&7", "Highly faithful&6")
         .replace("5,259", "5,000")
         .replace("Engineering algorithmic proofs", r"\texttt{eng\_algorithmic\_proof}", 1)
     )
@@ -55,7 +55,8 @@ def test_detects_numeric_table_ci_loc_and_schema_drift(tmp_path: Path) -> None:
     joined = "\n".join(errors)
     assert "12,613" in joined
     assert "T2 Wilson CI" in joined
-    assert "2611.26140" in joined
+    assert "tab:builds" in joined
+    assert "tab:semantic" in joined
     assert "5,259" in joined
     assert "eng_algorithmic_proof" in joined
 

@@ -385,6 +385,73 @@ def make_longitudinal_curve(
     _save(fig, "fig_longitudinal_curve", out_dir=out_dir, save_previews=save_previews)
 
 
+def make_trajectory(
+    panel: dict[str, Any],
+    out_dir: Path = FIG_DIR,
+    save_previews: bool = False,
+) -> None:
+    """Clean single-panel adoption trajectory figure for `papers/lean-adoption-2026/main.tex`."""
+    slices = panel["slices"]
+    x = np.arange(len(slices), dtype=float)
+    x_labels = ["Nov 2025", "May 2026", "Nov 2026"]
+
+    all_lean_pct = np.array([s["confirmed_v1"]["pct"] for s in slices], dtype=float)
+    eng_alg_pct = np.array([s["roles_v1"]["eng_algorithmic_proof"]["pct"] for s in slices], dtype=float)
+    other_fv_pct = np.array([s["beyond_lean_stage2"]["pct"] for s in slices], dtype=float)
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.0))
+    ax.plot(
+        x,
+        all_lean_pct,
+        color="#1f77b4",
+        linestyle="-",
+        marker="o",
+        markersize=6.5,
+        linewidth=1.9,
+        label="All Lean contributions",
+        zorder=4,
+    )
+    ax.plot(
+        x,
+        eng_alg_pct,
+        color="#ff7f0e",
+        linestyle="-",
+        marker="s",
+        markersize=6.2,
+        linewidth=1.9,
+        label="Engineering algorithmic proofs",
+        zorder=4,
+    )
+    ax.plot(
+        x,
+        other_fv_pct,
+        color="#2ca02c",
+        linestyle="--",
+        marker="^",
+        markersize=6.5,
+        linewidth=1.9,
+        label="Other verification tools (mentions)",
+        zorder=3,
+    )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(x_labels, fontsize=9.5)
+    ax.set_ylim(0.0, 1.52)
+    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4])
+    ax.set_ylabel("Share of preprints (%)", fontsize=10.0)
+    ax.tick_params(axis="both", labelsize=9.2)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#111111")
+    ax.spines["bottom"].set_color("#111111")
+    ax.spines["left"].set_linewidth(0.9)
+    ax.spines["bottom"].set_linewidth(0.9)
+    ax.legend(loc="center left", frameon=False, fontsize=8.8)
+
+    plt.tight_layout()
+    _save(fig, "fig_trajectory", out_dir=out_dir, save_previews=save_previews)
+
+
 def make_category_bifurcation(
     panel: dict[str, Any],
     out_dir: Path = FIG_DIR,
@@ -1179,11 +1246,12 @@ def main() -> None:
 
     make_pipeline_funnel(panel, out_dir=args.out_dir, save_previews=args.save_previews)
     make_longitudinal_curve(panel, out_dir=args.out_dir, save_previews=args.save_previews)
+    make_trajectory(panel, out_dir=args.out_dir, save_previews=args.save_previews)
     make_category_bifurcation(panel, out_dir=args.out_dir, save_previews=args.save_previews)
     make_paradigms_and_loc(panel, out_dir=args.out_dir, save_previews=args.save_previews)
     make_sandbox_builds(panel, out_dir=args.out_dir, save_previews=args.save_previews)
     make_phase2_heatmap(panel, out_dir=args.out_dir, save_previews=args.save_previews)
-    n_figs = 6
+    n_figs = 7
     if args.eligibility_t2.exists():
         elig = json.loads(args.eligibility_t2.read_text(encoding="utf-8"))
         make_eligibility_adjusted_adoption(elig, out_dir=args.out_dir, save_previews=args.save_previews)

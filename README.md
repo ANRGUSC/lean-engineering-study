@@ -6,13 +6,13 @@ Empirical pipeline, dataset, and audit artifacts studying **Lean 4 adoption acro
 
 Binary PDFs are **not committed to Git**. Every push to `main` regenerates all vector figures from git-tracked `artifacts/`, compiles every `papers/*/main.tex` variant cleanly via GitHub Actions, and publishes downloadable PDFs:
 
-- **1-Click Latest PDF (Rolling Pre-Release):** [`arxiv-empirical.pdf` (`papers-latest` release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/arxiv-empirical.pdf)
+- **1-Click Latest PDF (Rolling Pre-Release):** [`lean-adoption-2026.pdf` (`papers-latest` release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf)
 - **GitHub Actions Build Artifacts (Paper PDFs + Vector Figures):** [`build-papers.yml` workflow runs](https://github.com/ANRGUSC/lean-engineering-study/actions/workflows/build-papers.yml)
-- **Local Build:** `make -C papers/arxiv-empirical` (automatically regenerates missing figures from `artifacts/` into `papers/shared/figures/` and compiles `papers/arxiv-empirical/main.pdf`)
+- **Local Build:** `make -C papers/lean-adoption-2026` (automatically regenerates missing figures from `artifacts/` into `papers/shared/figures/` and compiles `papers/lean-adoption-2026/main.pdf`)
 
 ## Key Artifacts
 
-- **Working Empirical Paper (Unified Single-Narrative 15-Category Manuscript):** [`papers/arxiv-empirical/main.tex`](papers/arxiv-empirical/main.tex) ([`papers/shared/references.bib`](papers/shared/references.bib), [`papers/arxiv-empirical/Makefile`](papers/arxiv-empirical/Makefile)) — 12,613-paper 15-category longitudinal panel (100% of `eess.*`), 4-way role stratification, 27-repo Layer-A audit (`0/22` engineering algorithmic material drift; `274/274` verified `file:line` refs; `6/6` human-signed named critiques + `5/5` clean spot-checks), 23/23 exhaustive compact Docker kernel builds (`18/23 = 78.3%` OOTB pass, `5,259` OOTB / `5,339` incl. synth theorems, `11/11` Gold axiom-clean), `0/250` stratified Stage-2 negative recall calibration (95% UB `1.19%`), 8/8 operational-FV boundary audit, off-arXiv check (TechRxiv/engrXiv/OpenAlex), blinded Stage-4 human IRR (`30/30`, $\kappa=1.000$), Appendix A 82-paper master ledger, and 89 live-verified BibTeX entries
+- **Working Empirical Paper (*Lean Adoption in Engineering Research*):** [`papers/lean-adoption-2026/main.tex`](papers/lean-adoption-2026/main.tex) ([`papers/shared/references.bib`](papers/shared/references.bib), [`papers/lean-adoption-2026/Makefile`](papers/lean-adoption-2026/Makefile)) — concise longitudinal study of 12,613 arXiv preprints across 15 engineering and applied-theory categories (100% of `eess.*`), denominator-adjusted eligibility (`n=439`), 4-way role stratification, 27-repo Layer-A semantic audit (`0/22` engineering algorithmic material drift; `274/274` verified `file:line` refs; `6/6` human-signed named critiques + `5/5` clean spot-checks), 23/23 exhaustive compact Docker kernel builds (`18/23 = 78.3%` OOTB pass, `5,259` OOTB / `5,339` incl. synth theorems, `11/11` Gold axiom-clean), `0/250` stratified Stage-2 negative recall calibration (95% UB `1.19%`), 8/8 operational-FV boundary audit, off-arXiv check (TechRxiv/engrXiv/OpenAlex), blinded Stage-4 human IRR (`30/30`, $\kappa=1.000$), and shared live-verified BibTeX database (`papers/shared/references.bib`)
 - **Canonical Unified 15-Category Dataset:** [`artifacts/unified_15cat_panel.json`](artifacts/unified_15cat_panel.json) (synthesized via [`scripts/build_unified_15cat_artifacts.py`](scripts/build_unified_15cat_artifacts.py); primary input to [`src/generate_figures.py`](src/generate_figures.py) and [`scripts/check_paper_numbers.py`](scripts/check_paper_numbers.py))
 - **Lean 4 Eligibility & Denominator-Adjusted Adoption Pipeline:** [`docs/lean_eligibility_plan.md`](docs/lean_eligibility_plan.md) · [`artifacts/lean_eligibility_e1_t2_summary.json`](artifacts/lean_eligibility_e1_t2_summary.json) (full T2 zero-token E1 structural census, `5,293/5,303 = 99.81%`) · [`artifacts/lean_eligibility_t2.json`](artifacts/lean_eligibility_t2.json) (3-stratum Neyman SRS `flash` classification, `n=439` unique T2 papers, nested Tier 1/2a/2b denominators & strictly matched conditional adoption) · [`reports/lean_eligibility_analysis.md`](reports/lean_eligibility_analysis.md) · [`reports/lean_eligibility_pilot_e0.md`](reports/lean_eligibility_pilot_e0.md)
 - **Pre-Submission Audit Plan & Ground-Truth Ledger:** [`docs/audit_plan.md`](docs/audit_plan.md)
@@ -95,7 +95,7 @@ lean-engineering-study/
   reports/                        # Rendered Markdown reports (longitudinal + per-slice)
   papers/                         # ZERO PDFs in Git — built locally or via GitHub Actions
     shared/                       # Shared references.bib & generated figures/ (gitignored *.pdf)
-    arxiv-empirical/              # Working empirical paper (main.tex + Makefile)
+    lean-adoption-2026/           # Working empirical paper (main.tex + Makefile)
   docs/                           # Taxonomy (proof-methods.md), progress log, publication strategy
   data/                           # Gitignored local cache (SQLite DBs, cloned third-party repos)
 ```
@@ -111,11 +111,11 @@ uv run pytest
 uv run python scripts/audit_bib.py
 uv run python scripts/check_paper_numbers.py
 
-# Regenerate all 7 vector PDF figures directly from git-tracked artifacts/ (no SQLite DB needed)
+# Regenerate all 8 vector PDF figures directly from git-tracked artifacts/ (no SQLite DB needed)
 uv run python -m src.generate_figures
 
 # Build the empirical paper PDF locally (auto-generates figures if missing)
-make -C papers/arxiv-empirical
+make -C papers/lean-adoption-2026
 
 # Re-run isolated Docker lake build + #print axioms verification on compact repos (<15k LoC; n=23 total)
 docker build -t lean-survey-sandbox:v1 sandbox/
