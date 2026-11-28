@@ -21,9 +21,9 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 
 ## Phase 1 — Quick Verification & Scope Cuts (Small / Fast)
 
-### 1. Live Bibliography & Claim-Support Audit
-- [ ] Run `uv run python scripts/audit_bib.py --live` against `export.arxiv.org` and confirm `0` metadata/author/title discrepancies across all cited entries in [`papers/shared/references.bib`](../../papers/shared/references.bib).
-- [ ] Manually verify that every one of the 18 external papers cited in [`main.tex`](main.tex) exists and actually supports the specific claim attached to it (background tools + named corpus papers).
+### 1. Live Bibliography & Claim-Support Audit *(DONE 2026-11-28)*
+- [x] Run `uv run python scripts/audit_bib.py --live` against `export.arxiv.org` and confirm `0` metadata/author/title discrepancies across all cited entries in [`papers/shared/references.bib`](../../papers/shared/references.bib) (`90/90` entries, `88/88` arXiv eprints passed; `demoura2021lean4` DOI `10.1007/978-3-030-79876-5_37` verified live via Crossref API).
+- [x] Manually verify that every one of the 18 external papers cited in [`main.tex`](main.tex) exists and actually supports the specific claim attached to it (all 18 verified against live abstracts + canonical Layer-A/sandbox/provenance records; added `howpublished = {arXiv:<id> [<class>]}` to all 88 arXiv `@misc` entries in `references.bib` so `unsrtnat` renders explicit arXiv IDs in the compiled PDF bibliography).
 
 ### 2. Formalize & Document Layer-A Fidelity Scoring Rubric
 - [ ] Audit [`workflows/audit_layer_a.py`](../../workflows/audit_layer_a.py) alongside all 27 Layer-A JSON records (`mode1`–`mode4` severities, disclosure flags, Mathlib anchoring, non-vacuity witnesses vs. `overall_fidelity`).
