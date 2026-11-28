@@ -46,7 +46,7 @@ Canonical Git-Tracked Artifacts (`artifacts/`, <2 MB, CC-BY-4.0)
 Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
   ├── src/generate_figures.py       → 8 vector PDFs in `papers/shared/figures/` (gitignored)
   ├── papers/lean-adoption-2026/    → compiled via `make -C papers/lean-adoption-2026` & `.github/workflows/build-papers.yml`
-  └── .github/workflows/ci.yml      → `pytest` (58 tests) + `audit_bib.py` + `check_paper_numbers.py` + `export_blind_artifact.py`
+  └── .github/workflows/ci.yml      → `pytest` (60 tests) + `audit_bib.py` + `check_paper_numbers.py` + `export_blind_artifact.py`
 ```
 
 ---
@@ -62,7 +62,7 @@ Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
 - **Layer-A Fidelity Scoring Rubric:** [`docs/layer_a_fidelity_rubric.md`](layer_a_fidelity_rubric.md) & [`src/layer_a_rubric.py`](../src/layer_a_rubric.py) (reproducible two-layer mapping from Modes #1–#4 severities and headline scope to canonical `overall_fidelity`, preserving raw holistic LLM verdicts for provenance).
 - **4-Way Domain-Role Rubric:** [`docs/track1_4way_coding_rubric.md`](track1_4way_coding_rubric.md) (sequential Gate 1 → Gate 4 assignment: Autoformalization pipelines → Operational system FV → Engineering algorithmic proofs → Pure math / TCS cross-lists).
 - **Eligibility Denominators (`L1`–`L5`):** [`docs/lean_eligibility_plan.md`](lean_eligibility_plan.md) & [`reports/lean_eligibility_analysis.md`](../reports/lean_eligibility_analysis.md).
-- **Operational-FV Scope Boundary:** [`docs/operational_fv_spinoff_brief.md`](operational_fv_spinoff_brief.md) (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL` intentionally deferred to a dedicated spin-off study; `8/8` boundary papers audited in [`reports/track3_operational_fv_pilot.md`](../reports/track3_operational_fv_pilot.md)).
+- **Operational-FV Scope Boundary:** [`docs/operational_fv_spinoff_brief.md`](operational_fv_spinoff_brief.md) (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL` intentionally deferred to a dedicated spin-off study; `papers/lean-adoption-2026/main.tex` retains operational cross-lists in Table 1 census counts and excludes them from Table 3/4/RQ4—reporting the `20` non-operational compact builds—while the replication archive retains all `23` compact builds and the `8`-paper boundary audit in [`reports/track3_operational_fv_pilot.md`](../reports/track3_operational_fv_pilot.md)).
 
 ---
 
@@ -85,7 +85,7 @@ Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
 ```bash
 uv sync --dev
 
-# Run unit tests (58 tests) and CI integrity gates
+# Run unit tests (60 tests) and CI integrity gates
 uv run pytest -v
 uv run python scripts/audit_bib.py          # add --live to query export.arxiv.org
 uv run python scripts/check_paper_numbers.py
