@@ -1,7 +1,7 @@
 # Repository Reorganization Plan: Clean Multi-Variant Target Layout
 
 **Date:** November 22, 2026  
-**Repository:** `survey-lean-proofs-eng-arxiv`  
+**Repository:** `lean-engineering-study`  
 **Goal:** Transition from the initial single-pilot layout to a clean, reproducible, multi-variant research repository supporting multiple paper targets (`arxiv-empirical`, `magazine-cacm`, `itp-2027`, `neurips-db-2027`), quarterly longitudinal slices (`2025-11`, `2026-05`, `2026-11`, `2026-11-ml`, `2027-02`), version-controlled structured artifacts & human IRR annotations, isolated Docker verification, and double-blind artifact export.
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Target Directory Layout
 
 ```text
-survey-lean-proofs-eng-arxiv/
+lean-engineering-study/
   README.md
   LICENSE                         # MIT (code) + CC-BY-4.0 (curated metadata/annotations)
   CITATION.cff                    # Standard citation metadata for Zenodo / GitHub
@@ -167,7 +167,7 @@ Keep existing CLI flags backwards-compatible while updating defaults to the clea
    - Step 1: Sets up Python + `uv` (`astral-sh/setup-uv@v5`) and runs `uv run python -m src.generate_figures` to generate all vector PDFs into `papers/shared/figures/` directly from git-tracked `artifacts/`.
    - Step 2: Dynamically discovers every paper variant `papers/*/main.tex` (excluding `papers/shared/`) and compiles each via `latexmk -pdf -interaction=nonstopmode main.tex` (using `xu-cheng/latex-action@v3` or TeX Live). Copies each built PDF to `dist/papers/<variant-name>.pdf` (e.g., `dist/papers/arxiv-empirical.pdf`).
    - Step 3: Uploads `dist/papers/*.pdf` and `papers/shared/figures/*.pdf` as **GitHub Actions Artifacts** (`actions/upload-artifact@v4`, 90-day retention) on every push and PR.
-   - Step 4 (on pushes to `main` only, `permissions: contents: write`): Publishes/updates a rolling **`papers-latest` GitHub Release** (via `softprops/action-gh-release@v2` with `tag_name: papers-latest`, `prerelease: true`, overwriting assets on each push to `main`) so co-authors have a permanent, login-free 1-click PDF URL (`https://github.com/electronjoe/survey-lean-proofs-eng-arxiv/releases/download/papers-latest/arxiv-empirical.pdf`).
+   - Step 4 (on pushes to `main` only, `permissions: contents: write`): Publishes/updates a rolling **`papers-latest` GitHub Release** (via `softprops/action-gh-release@v2` with `tag_name: papers-latest`, `prerelease: true`, overwriting assets on each push to `main`) so co-authors have a permanent, login-free 1-click PDF URL (`https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/arxiv-empirical.pdf`).
 2. **`.github/workflows/ci.yml`:**
    - Runs `uv sync --dev`, `uv run pytest`, and automated link/anonymity verification on every push/PR.
 3. **`LICENSE`:** Dual-friendly MIT License for code + explicit CC-BY-4.0 notice for curated datasets/annotations in `artifacts/`.

@@ -18,7 +18,7 @@ from pypdf import PdfReader
 from src.db import DEFAULT_DB_PATH, connect, upsert_screen_result
 from src.patterns import scan_text
 
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.1 (academic research survey; polite fetcher)"
+USER_AGENT = "lean-engineering-study/0.1 (academic research survey; polite fetcher)"
 
 
 class _HTMLTextExtractor(HTMLParser):

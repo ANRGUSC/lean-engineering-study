@@ -10,8 +10,8 @@ authors:
     given-names: Bhaskar
     affiliation: "Autonomous Networks Research Group (ANRG), University of Southern California"
 year: 2026
-repository-code: "https://github.com/electronjoe/survey-lean-proofs-eng-arxiv"
-url: "https://github.com/electronjoe/survey-lean-proofs-eng-arxiv"
+repository-code: "https://github.com/ANRGUSC/lean-engineering-study"
+url: "https://github.com/ANRGUSC/lean-engineering-study"
 license: MIT
 keywords:
   - Lean 4

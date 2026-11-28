@@ -1,13 +1,13 @@
-# survey-lean-proofs-eng-arxiv
+# lean-engineering-study
 
-Empirical longitudinal study of engineering, optimization, systems, control, information theory, signal processing, security, and robotics arXiv preprints measuring **Lean 4 proof adoption**, **Lean↔LaTeX authoring paradigms**, **Stage-2 recall**, and **Layer-A semantic fidelity** (grounded in the taxonomy of [`docs/proof-methods.md`](docs/proof-methods.md)).
+Empirical pipeline, dataset, and audit artifacts studying **Lean 4 adoption across 12,613 engineering arXiv preprints (2025–2026)**: eligibility denominators, **Lean↔LaTeX authoring paradigms**, **clean-room kernel builds**, **Stage-2 recall**, and **Layer-A semantic fidelity** (grounded in the taxonomy of [`docs/proof-methods.md`](docs/proof-methods.md)).
 
 ## Compiled Paper PDFs (Built Automatically in CI — Zero PDFs in Git)
 
 Binary PDFs are **not committed to Git**. Every push to `main` regenerates all vector figures from git-tracked `artifacts/`, compiles every `papers/*/main.tex` variant cleanly via GitHub Actions, and publishes downloadable PDFs:
 
-- **1-Click Latest PDF (Rolling Pre-Release):** [`arxiv-empirical.pdf` (`papers-latest` release)](https://github.com/electronjoe/survey-lean-proofs-eng-arxiv/releases/download/papers-latest/arxiv-empirical.pdf)
-- **GitHub Actions Build Artifacts (Paper PDFs + Vector Figures):** [`build-papers.yml` workflow runs](https://github.com/electronjoe/survey-lean-proofs-eng-arxiv/actions/workflows/build-papers.yml)
+- **1-Click Latest PDF (Rolling Pre-Release):** [`arxiv-empirical.pdf` (`papers-latest` release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/arxiv-empirical.pdf)
+- **GitHub Actions Build Artifacts (Paper PDFs + Vector Figures):** [`build-papers.yml` workflow runs](https://github.com/ANRGUSC/lean-engineering-study/actions/workflows/build-papers.yml)
 - **Local Build:** `make -C papers/arxiv-empirical` (automatically regenerates missing figures from `artifacts/` into `papers/shared/figures/` and compiles `papers/arxiv-empirical/main.pdf`)
 
 ## Key Artifacts
@@ -41,7 +41,7 @@ Binary PDFs are **not committed to Git**. Every push to `main` regenerates all v
 ## Repository Layout
 
 ```text
-survey-lean-proofs-eng-arxiv/
+lean-engineering-study/
   README.md
   LICENSE                         # MIT (code) + CC-BY-4.0 (curated metadata/annotations)
   CITATION.cff                    # Standard citation metadata (GitHub / Zenodo)

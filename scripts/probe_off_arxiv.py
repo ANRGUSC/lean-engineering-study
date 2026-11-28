@@ -36,7 +36,7 @@ DEFAULT_MD_OUT = REPO_ROOT / "reports" / "off_arxiv_probe.md"
 
 DATE_FROM = "2025-01-01"
 DATE_UNTIL = "2026-11-25"
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.7 (mailto:lean-eng-study@example.org)"
+USER_AGENT = "lean-engineering-study/0.7 (mailto:lean-eng-study@example.org)"
 
 TP_CONFIRM_RE = re.compile(
     r"\b(?:mathlib|leanprover|lean\s*4|theorem\s+prover|proof\s+assistant|"

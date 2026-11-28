@@ -25,7 +25,7 @@ from src.patterns import scan_text
 DEFAULT_CATEGORIES = ["cs.DC", "cs.NI", "cs.IT", "eess.SY", "cs.CR", "cs.RO", "eess.SP", "math.OC"]
 ARXIV_API = "https://export.arxiv.org/api/query"
 OAI_API = "https://oaipmh.arxiv.org/oai"
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.2 (academic research survey; polite rate limit)"
+USER_AGENT = "lean-engineering-study/0.2 (academic research survey; polite rate limit)"
 NS = {
     "a": "http://www.w3.org/2005/Atom",
     "arxiv": "http://arxiv.org/schemas/atom",

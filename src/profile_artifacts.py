@@ -28,7 +28,7 @@ import httpx
 from src.db import DEFAULT_DB_PATH, connect, upsert_artifact_profile
 from src.patterns import REPO_URL_RE, scan_latex_source, scan_lean_source
 
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.2 (academic research survey; static profiler)"
+USER_AGENT = "lean-engineering-study/0.2 (academic research survey; static profiler)"
 GITHUB_REPO_RE = re.compile(r"https?://(?:www\.)?github\.com/([A-Za-z0-9_.\-]+)/([A-Za-z0-9_.\-]+)", re.IGNORECASE)
 GITLAB_REPO_RE = re.compile(
     r"https?://(gitlab\.[A-Za-z0-9.\-]+)/([A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-]+)+)",

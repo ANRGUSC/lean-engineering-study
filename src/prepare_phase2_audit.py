@@ -20,7 +20,7 @@ from pypdf import PdfReader
 
 from src.db import DEFAULT_DB_PATH, connect
 
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.2 (academic research survey; phase2 audit prep)"
+USER_AGENT = "lean-engineering-study/0.2 (academic research survey; phase2 audit prep)"
 
 
 class _MathPreservingHTMLParser(HTMLParser):

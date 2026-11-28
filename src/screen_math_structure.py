@@ -32,7 +32,7 @@ from pypdf import PdfReader
 
 DEFAULT_ELIGIBILITY_DB = Path("data/eligibility_t2.db")
 UNIFIED_PANEL_PATH = Path("artifacts/unified_15cat_panel.json")
-USER_AGENT = "survey-lean-proofs-eng-arxiv/0.2 (academic research survey; polite structural fetcher)"
+USER_AGENT = "lean-engineering-study/0.2 (academic research survey; polite structural fetcher)"
 
 ALL15_CATS: list[str] = [
     "math.OC",
