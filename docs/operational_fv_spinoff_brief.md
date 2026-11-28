@@ -1,14 +1,14 @@
 # Phase D2 Scope Decision & Spin-Off Brief: Operational Software, Hardware, and Database Lean 4 FV
 
 **Decision Date:** 2026-11-25  
-**Status:** **ACCEPTED (Phase D2 Complete)** — Keep Operational SW/HW/DB Lean 4 FV (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL`) as a **separate follow-on study** rather than folding it into `papers/arxiv-empirical/main.tex` (v0.7).  
-**Related Docs:** [`docs/scope_refinement_and_future_actions.md`](scope_refinement_and_future_actions.md) · [`reports/track3_operational_fv_pilot.md`](../reports/track3_operational_fv_pilot.md) · [`artifacts/track3_operational_fv_pilot.json`](../artifacts/track3_operational_fv_pilot.json) · [`docs/track1_4way_coding_rubric.md`](track1_4way_coding_rubric.md)
+**Status:** **ACCEPTED (Phase D2 Complete)** — Keep Operational SW/HW/DB Lean 4 FV (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL`) as a **separate follow-on study** rather than folding it into `papers/lean-adoption-2026/main.tex` (v0.7).  
+**Related Docs:** [`docs/AS_BUILT.md`](AS_BUILT.md) · [`docs/archive/scope_refinement_and_future_actions.md`](archive/scope_refinement_and_future_actions.md) · [`reports/track3_operational_fv_pilot.md`](../reports/track3_operational_fv_pilot.md) · [`artifacts/track3_operational_fv_pilot.json`](../artifacts/track3_operational_fv_pilot.json) · [`docs/track1_4way_coding_rubric.md`](track1_4way_coding_rubric.md)
 
 ---
 
 ## 1. Decision Statement
 
-We **explicitly do not ingest or fold** arXiv's operational systems/software/hardware/database formal-verification categories (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL`) into our v0.7 empirical engineering-proof manuscript ([`papers/arxiv-empirical/main.tex`](../papers/arxiv-empirical/main.tex)). Instead:
+We **explicitly do not ingest or fold** arXiv's operational systems/software/hardware/database formal-verification categories (`cs.AR`, `cs.DB`, `cs.OS`, `cs.SE`, `cs.PL`) into our v0.7 empirical engineering-proof manuscript ([`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex)). Instead:
 
 1. **In v0.7 (15-Category Engineering Panel):** Incidental operational-FV papers that enter our 15 whole engineering categories via cross-listing (`n = 4` in T2 `v1`, `5.9%` of 68 confirmed papers; `n = 8` total `v_latest` across T0–T2 including Phase C1 `cs.PL`/`cs.PF` retroactive addition `2605.01140` *SoCal*) are retained transparently in whole-category census totals, cleanly separated under our 4-way role taxonomy (`operational_system_fv`), and used to establish an **empirically grounded external-validity boundary** (Section 2.1 `\ref{sec:opfv_boundary}` and Section 9).
 2. **Separate Follow-On Study (Spin-Off):** Full empirical measurement and failure-mode auditing of Lean 4 in hardware/RTL (`cs.AR`), databases (`cs.DB`), operating systems (`cs.OS`), software engineering (`cs.SE`), and programming languages (`cs.PL`) is chartered as a standalone follow-on study (*working title: "Lean 4 as an Operational Formal-Methods Engine in Systems, Databases, and Hardware"*).

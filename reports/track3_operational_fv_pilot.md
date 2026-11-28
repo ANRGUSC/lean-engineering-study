@@ -1,6 +1,6 @@
 # Phase B1 Diagnostic Audit: Applicability of Math-Proof Failure Modes to Operational SW/HW/DB Lean 4 Verification (`n = 8`)
 
-> **Phase B1 + 15-Category Completion Deliverable (2026-11-25)** · Machine-readable ledger: [`artifacts/track3_operational_fv_pilot.json`](../artifacts/track3_operational_fv_pilot.json) · Code fixes applied in [`workflows/classify_candidates.py`](../workflows/classify_candidates.py) and [`src/patterns.py`](../src/patterns.py) (with regression test in [`tests/test_patterns.py`](../tests/test_patterns.py)) · Scope tracker: [`docs/scope_refinement_and_future_actions.md`](../docs/scope_refinement_and_future_actions.md)
+> **Phase B1 + 15-Category Completion Deliverable (2026-11-25)** · Machine-readable ledger: [`artifacts/track3_operational_fv_pilot.json`](../artifacts/track3_operational_fv_pilot.json) · Code fixes applied in [`workflows/classify_candidates.py`](../workflows/classify_candidates.py) and [`src/patterns.py`](../src/patterns.py) (with regression test in [`tests/test_patterns.py`](../tests/test_patterns.py)) · Scope tracker: [`docs/archive/scope_refinement_and_future_actions.md`](../docs/archive/scope_refinement_and_future_actions.md)
 
 ## 1. Executive Summary
 

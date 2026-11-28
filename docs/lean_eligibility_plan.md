@@ -1,6 +1,6 @@
 # Lean 4 Eligibility & Denominator-Adjusted Adoption Pipeline (Plan & Status)
 
-**Purpose:** Measure what fraction of arXiv papers in each of the 15 surveyed engineering and applied-theory categories *could reasonably have used Lean 4*, enabling **denominator-adjusted (conditional) adoption rates** alongside raw whole-category rates in [`papers/arxiv-empirical/main.tex`](../papers/arxiv-empirical/main.tex).
+**Purpose:** Measure what fraction of arXiv papers in each of the 15 surveyed engineering and applied-theory categories *could reasonably have used Lean 4*, enabling **denominator-adjusted (conditional) adoption rates** alongside raw whole-category rates in [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex).
 
 This document is the single source of truth for plan design, rubric definitions, token budgets, checkpoint status, and cross-session resumption.
 
@@ -56,7 +56,7 @@ Auxiliary structured fields:
    * Blinded human IRR on `45` papers (`3`/category) computing Cohen's $\kappa$ on Tier 1 (`L1∪L2`) and 5-class (`L1`–`L5`).
    * Optional zero-token E1 stability spot-check on `150` random T0 papers (`10`/cat, <1 min, 0 tokens).
 5. **Stage E4 — Paper Integration:**
-   * Canonical git-tracked artifact `artifacts/lean_eligibility_t2.json`, report `reports/lean_eligibility_analysis.md`, vector figure `fig_eligibility_adjusted_adoption.pdf`, updated 15-category table in `papers/arxiv-empirical/main.tex`, and numeric gate checks in `scripts/check_paper_numbers.py`.
+   * Canonical git-tracked artifact `artifacts/lean_eligibility_t2.json`, report `reports/lean_eligibility_analysis.md`, vector figure `fig_eligibility_adjusted_adoption.pdf`, updated 15-category table in `papers/lean-adoption-2026/main.tex`, and numeric gate checks in `scripts/check_paper_numbers.py`.
 
 ---
 
@@ -82,7 +82,7 @@ Auxiliary structured fields:
 | **2. Full T2 E1 Census (`5,303` papers)** | **Complete** (`2026-11-26`) | `data/eligibility_t2.db`, `artifacts/lean_eligibility_e1_t2_summary.json` | **`5,293/5,303` (`99.81%`)** fetched (`4,922` HTML5, `371` PDF, `10` withdrawn HTTP 404s; `0` LLM tokens; 44.2 min). Overall: **`1,969` (`37.13%`)** `E1_formal_thm_proof`, **`1,889` (`35.62%`)** `E1_weak_or_unnumbered_math`, **`1,435` (`27.06%`)** `E1_no_formal_claims`. Per-category `E1_formal` spans **`3.0%`** (`eess.AS`) to **`91.6%`** (`cs.GT`); **`0/69`** T2 confirmed Lean papers sit in `E1_no_formal_claims` (`62/69` formal, `7/69` weak). |
 | **3. Stratified E2 LLM (`439` papers)** | **Complete** (`2026-11-26`) | `artifacts/lean_eligibility_t2.json`, `reports/lean_eligibility_analysis.md`, `src/analyze_lean_eligibility.py`, `tests/test_analyze_lean_eligibility.py` | **Option B (`flash` = Gemini 4 Hydrogen High):** `30`/cat independent 3-stratum Neyman SRS = `450` draws → **`439` unique T2 papers** (`428` net-new across `86` batches of 5 + `11` cached Pilot E0 hits; `0` errors). Pooled T2 (`N=5,303`): **`34.6%`** Tier 1 (`L1∪L2`, `1,837` papers), **`26.9%`** `L1` (`1,426`), **`7.8%`** `L2` (`412`), **`2.5%`** `L3` (`131`), **`15.0%`** `L4`, **`47.9%`** `L5`. Conditional adoption jumps **`1.28%` raw → `3.32%` Tier 1 / `3.44%` matched `L1` / `3.40%` matched `L1∪L3`**; `cs.DC` leaps `1.79% → 8.1%`, `cs.CR` `1.11% → 2.7%` (matching `math.OC` `2.9%` & `cs.IT` `2.6%`), while `eess.SY` (`290` `L1`, `1.0%`) & `eess.SP` (`124` `L1`, `0.0%`) isolate a genuine community adoption gap vs. composition-driven zeros (`cs.RO` `5.6%`, `eess.IV` `4.6%`, `eess.AS` `1.5%`). |
 | **4. Human IRR & T0 Spot-Check** | Pending (Optional Archival) | `artifacts/human_annotations/eligibility_irr.csv` | 45-paper blinded IRR + 150-paper T0 zero-token check |
-| **5. Paper & Figure Integration** | **Complete** (`2026-11-26`) | `fig_eligibility_adjusted_adoption.pdf`, `papers/arxiv-empirical/main.tex`, `scripts/check_paper_numbers.py` | Integrated Sections 3.5 & 4.3, Table `tab:eligibility_15cat`, 2-panel Figure `fig:eligibility`, Abstract/RQ2/Conclusion/AI-Disclosure/Appendix B updates, Makefile deps, and full CI numeric verification gate |
+| **5. Paper & Figure Integration** | **Complete** (`2026-11-26`) | `fig_eligibility_adjusted_adoption.pdf`, `papers/lean-adoption-2026/main.tex`, `scripts/check_paper_numbers.py` | Integrated Sections 3.5 & 4.3, Table `tab:eligibility_15cat`, 2-panel Figure `fig:eligibility`, Abstract/RQ2/Conclusion/AI-Disclosure/Appendix B updates, Makefile deps, and full CI numeric verification gate |
 
 ---
 
