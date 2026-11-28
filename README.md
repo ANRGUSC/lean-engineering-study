@@ -43,7 +43,7 @@ Binary PDFs are **not committed to Git**. Every push to `main` regenerates all v
 ```text
 lean-engineering-study/
   README.md
-  LICENSE                         # MIT (code) + CC-BY-4.0 (curated metadata/annotations)
+  LICENSE                         # BSD-3-Clause (code); see artifacts/LICENSE for CC-BY-4.0 data
   CITATION.cff                    # Standard citation metadata (GitHub / Zenodo)
   pyproject.toml / uv.lock
   .github/workflows/

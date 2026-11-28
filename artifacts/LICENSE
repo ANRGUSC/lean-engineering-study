@@ -1,0 +1,18 @@
+Curated Metadata, Classifications & Annotations License (CC-BY-4.0)
+
+Copyright (c) 2026 Scott Moeller and Bhaskar Krishnamachari
+
+All curated survey metadata, longitudinal summary JSON files, Stage-4
+classifications, Stage-5 Layer-A audit summaries, recall calibration logs,
+eligibility audit records, and human IRR annotations under `artifacts/` are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC-BY-4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+Third-party arXiv preprints and third-party Lean 4 repositories remain the
+property of their respective authors and are NOT redistributed in this
+repository.
+
+For software and pipeline code in this repository, see the root `LICENSE`
+file (BSD-3-Clause).

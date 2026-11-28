@@ -12,7 +12,7 @@ authors:
 year: 2026
 repository-code: "https://github.com/ANRGUSC/lean-engineering-study"
 url: "https://github.com/ANRGUSC/lean-engineering-study"
-license: MIT
+license: BSD-3-Clause
 keywords:
   - Lean 4
   - formal verification

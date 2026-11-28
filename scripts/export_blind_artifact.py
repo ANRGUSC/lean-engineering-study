@@ -131,7 +131,10 @@ def build_blind_artifact(out_path: Path = DEFAULT_OUT, repo_root: Path = REPO_RO
 
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for src_path, arcname in files:
-            zf.write(src_path, arcname=arcname)
+            if src_path.name == "LICENSE":
+                zf.writestr(arcname, _anonymize_license(src_path.read_text(encoding="utf-8")))
+            else:
+                zf.write(src_path, arcname=arcname)
         license_path = repo_root / "LICENSE"
         if license_path.is_file():
             zf.writestr("LICENSE", _anonymize_license(license_path.read_text(encoding="utf-8")))
