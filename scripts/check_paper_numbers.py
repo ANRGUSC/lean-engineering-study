@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -284,7 +285,7 @@ def check_table_fields(tex: str, panel: dict[str, Any]) -> list[str]:
 
 
 def check_table_eligibility(tex: str, elig: dict[str, Any]) -> list[str]:
-    """Verify Table 3 (`tab:elig`): pooled November 2026 eligibility & matched adoption."""
+    """Verify Table 3 (`tab:elig`): pooled November 2026 mathematical eligibility & adoption."""
     errors: list[str] = []
     rows = split_tabular_rows(extract_table_by_label(tex, "tab:elig"))
     cond = elig["overall_t2_pooled"]["conditional_adoption"]
@@ -293,7 +294,6 @@ def check_table_eligibility(tex: str, elig: dict[str, Any]) -> list[str]:
         ("Theorem-bearing (L1+L2)", cond["tier1_math_alg_given_thm"]),
         ("Lean-amenable math (L1)", cond["tier2a_matched_L1_given_L1"]),
         ("Library-frontier math (L2)", cond["tier2_frontier_L2_given_L2"]),
-        ("Lean-amenable + operational (L1+L3)", cond["tier2b_matched_L1_L3_given_L1_L3"]),
     ]
     for prefix, blk in mapping:
         est_n = f"{round(blk['denom_est']):,}"
@@ -301,21 +301,82 @@ def check_table_eligibility(tex: str, elig: dict[str, Any]) -> list[str]:
         lo, hi = blk["ci_95_conservative_pct"]
         rate_ci = f"{blk['rate_pct']:.2f}% ({lo:.1f}-{hi:.1f})"
         _check_row(errors, "tab:elig", rows, prefix, [est_n, num, rate_ci])
+
+    if _find_row(rows, "Lean-amenable + operational") is not None:
+        errors.append("tab:elig: operational L1+L3 row must be excluded (Option A scope cut)")
     return errors
 
 
+def _summarize_non_operational_sandbox(panel: dict[str, Any]) -> dict[str, Any]:
+    """Compute RQ4 build statistics across the 20 non-operational compact repositories."""
+    recs = [
+        r
+        for r in panel["sandbox_builds"]["records"]
+        if r.get("role_4way") != "operational_system_fv"
+    ]
+    ootb_pass = [r for r in recs if r.get("build_status") == "pass"]
+    ootb_clean = [
+        r
+        for r in ootb_pass
+        if not r.get("nonstandard_axioms_detected")
+        and not r.get("sorry_ax_detected")
+        and not r.get("of_reduce_bool_detected")
+        and not r.get("native_decide_detected")
+    ]
+    ootb_nonstd = [r for r in ootb_pass if r not in ootb_clean]
+    synth_pass = [
+        r
+        for r in recs
+        if r.get("build_status") != "pass"
+        and (r.get("synthetic_env_check") or {}).get("build_status") == "pass"
+    ]
+    synth_clean = [
+        r
+        for r in synth_pass
+        if not (
+            (r.get("synthetic_env_check") or {}).get("nonstandard_axioms_detected")
+            or (r.get("synthetic_env_check") or {}).get("sorry_ax_detected")
+            or (r.get("synthetic_env_check") or {}).get("native_decide_detected")
+        )
+    ]
+    unresolved = [
+        r
+        for r in recs
+        if r.get("build_status") != "pass"
+        and (r.get("synthetic_env_check") or {}).get("build_status") != "pass"
+    ]
+    thms_ootb = sum(int(r.get("total_theorems_checked") or 0) for r in ootb_pass)
+    thms_synth = sum(
+        int((r.get("synthetic_env_check") or {}).get("total_theorems_checked") or 0)
+        for r in synth_pass
+    )
+    walls = [float(r["wall_time_sec"]) for r in ootb_pass if r.get("wall_time_sec") is not None]
+    pinned = [r for r in recs if r.get("lean_toolchain")]
+    distinct_tc = sorted({r["lean_toolchain"] for r in pinned})
+    n_total = len(recs)
+    return {
+        "total_attempted": n_total,
+        "pass_out_of_box": len(ootb_pass),
+        "pass_out_of_box_pct": round(100.0 * len(ootb_pass) / max(n_total, 1), 1),
+        "pass_and_standard_axioms_only": len(ootb_clean),
+        "pass_with_nonstandard_axioms": len(ootb_nonstd),
+        "synthetic_env_clean_among_packaging_fails": len(synth_clean),
+        "unresolved": len(unresolved),
+        "total_theorems_checked_ootb": thms_ootb,
+        "total_theorems_checked_incl_synthetic": thms_ootb + thms_synth,
+        "median_pass_wall_time_sec": round(statistics.median(walls), 2) if walls else 0.0,
+        "min_pass_wall_time_sec": round(min(walls), 2) if walls else 0.0,
+        "pinned_repos_count": len(pinned),
+        "distinct_pinned_toolchains_count": len(distinct_tc),
+    }
+
+
 def check_table_builds(tex: str, panel: dict[str, Any]) -> list[str]:
-    """Verify Table 4 (`tab:builds`): clean-room container build outcomes for 23 compact repos."""
+    """Verify Table 4 (`tab:builds`): clean-room container build outcomes for 20 non-operational compact repos."""
     errors: list[str] = []
     rows = split_tabular_rows(extract_table_by_label(tex, "tab:builds"))
-    ov = panel["sandbox_builds"]["overall"]
+    ov = _summarize_non_operational_sandbox(panel)
 
-    unresolved = (
-        ov["fail_packaging_no_lakefile"]
-        - ov["synthetic_env_pass_among_packaging_fails"]
-        + ov["fail_missing_local_dep"]
-        + ov["fail_build_or_other"]
-    )
     _check_row(
         errors,
         "tab:builds",
@@ -342,7 +403,7 @@ def check_table_builds(tex: str, panel: dict[str, Any]) -> list[str]:
         "tab:builds",
         rows,
         "Could not build: stale import or missing local dependencies",
-        [str(unresolved)],
+        [str(ov["unresolved"])],
     )
     _check_row(errors, "tab:builds", rows, "Total", [str(ov["total_attempted"])])
     return errors
@@ -392,7 +453,7 @@ def check_headline_prose(
     mult = panel["multipliers"]
     t0, t1, t2 = panel["slices"]
     rc = panel["recall_calibration"]
-    sb = panel["sandbox_builds"]["overall"]
+    sb = _summarize_non_operational_sandbox(panel)
     la = panel["layer_a_audits"]
     oa = panel["off_arxiv_probe"]
     mna = panel["math_na_probe"]
@@ -456,12 +517,18 @@ def check_headline_prose(
     _must(f"{t2_v1['total_owned_loc'] / 1e6:.2f} million lines", "T2 total paper-owned LoC")
     _must(f"{t2_v1['tiers']['Tier3_Gold']} November papers as Gold", "T2 Gold count")
 
-    # Sandbox builds
+    # Sandbox builds (20 non-operational compact repositories)
     _must(f"{sb['pass_out_of_box_pct']:.1f}\\%", "sandbox OOTB pass rate")
     _must(f"{sb['total_theorems_checked_ootb']:,} theorems", "sandbox OOTB theorems checked")
     _must(f"{sb['total_theorems_checked_incl_synthetic']:,}", "sandbox incl-synthetic theorems")
     _must(f"{sb['median_pass_wall_time_sec']:.1f} seconds", "sandbox median build time")
+    _must(f"{sb['min_pass_wall_time_sec']:.1f} seconds", "sandbox min build time")
     _must(f"{sb['distinct_pinned_toolchains_count']} different Lean versions", "distinct Lean toolchains")
+
+    # Ensure removed Section 5.6 operational-FV exclusive citations do not reappear
+    for op_cite in ("arxiv2605_16407", "arxiv2611_10810", "arxiv2611_19551"):
+        if op_cite in tex:
+            errors.append(f"Scope-cut violation: excluded operational-FV citation {op_cite!r} found in LaTeX")
 
     # Layer-A provenance & counts
     _must(f"{la['resolved_file_line_refs']} cited source ranges", "verified file:line refs")
@@ -571,11 +638,12 @@ def run_all_checks(
     errors.extend(check_scholarly_register(tex))
 
     t2 = next(s for s in panel["slices"] if s["short_id"] == "T2")
+    sb_non_op = _summarize_non_operational_sandbox(panel)
     stats = {
         "total_papers": panel["grand_totals"]["total_papers"],
         "t2_confirmed_v1": t2["confirmed_v1"]["count"],
         "t2_eng_alg_v1": t2["roles_v1"]["eng_algorithmic_proof"]["count"],
-        "sandbox_repos": panel["sandbox_builds"]["overall"]["total_attempted"],
+        "sandbox_repos": sb_non_op["total_attempted"],
         "layer_a_audited": panel["layer_a_audits"]["total_audited"],
         "tables_verified": 5 if elig is not None else 4,
     }

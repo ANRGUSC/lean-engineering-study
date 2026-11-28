@@ -28,7 +28,7 @@ def test_repo_paper_numbers_pass_consistency_gate() -> None:
     assert stats["total_papers"] == 12613
     assert stats["t2_confirmed_v1"] == 68
     assert stats["t2_eng_alg_v1"] == 26
-    assert stats["sandbox_repos"] == 23
+    assert stats["sandbox_repos"] == 20
     assert stats["layer_a_audited"] == 27
     assert stats["tables_verified"] == 5
 
@@ -40,9 +40,9 @@ def test_detects_numeric_table_ci_loc_and_schema_drift(tmp_path: Path) -> None:
     mutated = (
         tex.replace("12,613", "12,999")
         .replace(r"1.01--1.62\%", r"1.05--1.69\%")
-        .replace("Built as distributed; standard axioms only&14", "Built as distributed; standard axioms only&13")
+        .replace("Built as distributed; standard axioms only&12", "Built as distributed; standard axioms only&11")
         .replace("Highly faithful&7", "Highly faithful&6")
-        .replace("5,259", "5,000")
+        .replace("4,545", "4,000")
         .replace("Engineering algorithmic proofs", r"\texttt{eng\_algorithmic\_proof}", 1)
     )
     bad_tex = tmp_path / "main.tex"
@@ -57,7 +57,7 @@ def test_detects_numeric_table_ci_loc_and_schema_drift(tmp_path: Path) -> None:
     assert "T2 Wilson CI" in joined
     assert "tab:builds" in joined
     assert "tab:semantic" in joined
-    assert "5,259" in joined
+    assert "4,545" in joined
     assert "eng_algorithmic_proof" in joined
 
 
