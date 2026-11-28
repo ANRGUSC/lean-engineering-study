@@ -1,0 +1,97 @@
+# Pre-arXiv High-Priority Must-Do Plan (`papers/lean-adoption-2026`)
+
+**Status:** Active pre-submission checklist for [`papers/lean-adoption-2026/main.tex`](main.tex) (*Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts*)  
+**Submission owner:** Scott Moeller (posting to arXiv; Bhaskar's Nov quota reached)  
+**Last updated:** 2026-11-28
+
+Items are ordered **small/fast first → largest/deepest last** so quick wins and scope cuts land before heavy re-runs and human review.
+
+---
+
+## Completed Baseline (Done Before This Checklist)
+
+- [x] Publish companion repository at `https://github.com/ANRGUSC/lean-engineering-study` and replace `TBD` in `main.tex` and `papers/shared/references.bib` (`moeller2026replication`, archival DOI pending).
+- [x] Migrate Bhaskar's revision into `papers/lean-adoption-2026/` and delete legacy `papers/arxiv-empirical/`.
+- [x] Recreate `fig_trajectory.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) and switch from cropped `eligibility.pdf` to vector `fig_eligibility_adjusted_adoption.pdf`.
+- [x] Explicitly cite **Astra 6.2** for editorial assistance in `Data, code and AI use`.
+- [x] Switch code license from MIT to `BSD-3-Clause` ([`LICENSE`](../../LICENSE)) while keeping `CC-BY-4.0` for curated artifacts ([`artifacts/LICENSE`](../../artifacts/LICENSE)).
+- [x] Update author affiliations (*Scott Moeller: Independent Researcher*; *Bhaskar Krishnamachari: Ming Hsieh Dept. of ECE, Viterbi School of Engineering, USC*).
+
+---
+
+## Phase 1 — Quick Verification & Scope Cuts (Small / Fast)
+
+### 1. Live Bibliography & Claim-Support Audit
+- [ ] Run `uv run python scripts/audit_bib.py --live` against `export.arxiv.org` and confirm `0` metadata/author/title discrepancies across all cited entries in [`papers/shared/references.bib`](../../papers/shared/references.bib).
+- [ ] Manually verify that every one of the 18 external papers cited in [`main.tex`](main.tex) exists and actually supports the specific claim attached to it (background tools + named corpus papers).
+
+### 2. Formalize & Document Layer-A Fidelity Scoring Rubric
+- [ ] Audit [`workflows/audit_layer_a.py`](../../workflows/audit_layer_a.py) alongside all 27 Layer-A JSON records (`mode1`–`mode4` severities, disclosure flags, Mathlib anchoring, non-vacuity witnesses vs. `overall_fidelity`).
+- [ ] Establish and document the exact, reproducible criteria distinguishing *Highly faithful*, *Mostly faithful*, *Partial*, and *Material undisclosed drift* (flagging and resolving any borderline verdict inconsistencies among the 19 T2 engineering repositories).
+- [ ] Update Section 3.4 of [`main.tex`](main.tex) with the concrete rubric (replacing the caveat that no deterministic rule was established, or clearly stating the exact rule vs. judgment boundary).
+
+### 3. Remove Operational Verification Analysis (Option A — Clean Scope Cut)
+- [ ] Keep the single `Operational system verification` count row (`0, 1, 4`) in **Table 1** (`tab:time`) so the 68-paper census total sums transparently (`26 + 35 + 4 + 3 = 68`), noting in Section 3.1 that operational system-verification cross-lists were categorized for accounting completeness and excluded from downstream build/semantic analysis (deferred to the follow-on spin-off study per [`docs/operational_fv_spinoff_brief.md`](../../docs/operational_fv_spinoff_brief.md)).
+- [ ] Remove **Section 5.6** (*What changes when Lean verifies a system?*) and drop its exclusive citations (`arxiv2605_16407`, `arxiv2611_10810`, `arxiv2611_19551`) from `main.tex`.
+- [ ] Drop the `Lean-amenable + operational (L1+L3)` row from **Table 3** (`tab:elig`).
+- [ ] Scope **RQ4 / Table 4** (`tab:builds`) and the Abstract to the **20 non-operational compact repositories** (`15/20 = 75.0%` OOTB pass: `12` clean standard axioms, `3` nonstandard — `sorry`, water-wave numerical axioms, `native_decide`; `3` repaired config; `2` unresolved), and sync [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py) and [`tests/test_check_paper_numbers.py`](../../tests/test_check_paper_numbers.py).
+
+### 4. Resolve Figure 1 (`fig_trajectory.pdf`) Framing *(Open Alignment with Bhaskar)*
+- [ ] Confirm with Bhaskar whether Figure 1 stays **pooled share of the 15-category corpus** (current, showing *All Lean*, *Engineering algorithmic proofs*, and *Other verification tools*) or needs an axis/caption clarification or category-level framing.
+
+---
+
+## Phase 2 — Statistical Upgrade, Figure Split & Related Work (Medium)
+
+### 5. Resample Stage E2 Eligibility at Uniform 60 Draws / Category
+- [ ] Re-run Stage E2 sampling at **uniform 60 draws/category** across all 15 categories using cached E1 full-text data (`data/eligibility_t2.db`, `0` re-scraping tokens) and `--skip-cached-model flash` so the existing 439 classified papers are reused for free (`~420–440` net-new papers ≈ `~500K–600K` `flash` tokens, ~3–5 min at concurrency 10).
+- [ ] Re-run `uv run python -m src.analyze_lean_eligibility` to regenerate [`artifacts/lean_eligibility_t2.json`](../../artifacts/lean_eligibility_t2.json) and [`reports/lean_eligibility_analysis.md`](../../reports/lean_eligibility_analysis.md) with tighter per-category 95% CIs.
+- [ ] Update **Table 3** (`tab:elig`), Section 3.3 & Section 5.2 prose (sampling counts, pooled shares, per-category CIs), and [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py).
+
+### 6. Redesign Eligibility Figure — Split into Two Full-Width Figures
+- [ ] Split `fig_eligibility_adjusted_adoption.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) into **two separate full-width, high-readability vector figures** with enlarged fonts and clean spacing:
+  - **Figure 2:** Five-class T2 eligibility composition (`L1`–`L5`) across all 15 categories + pooled T2.
+  - **Figure 3:** Raw whole-category `v1` adoption vs. Tier-1 theorem-bearing conditional adoption (propagated 95% CIs, highlighting the `eess.SY`/`eess.SP` community adoption gap vs. composition-driven zeros).
+- [ ] Update [`main.tex`](main.tex), [`Makefile`](Makefile), and visually inspect both rendered PDF pages.
+
+### 7. Lightweight Targeted Related Work Sweep *(Optional / Non-Blocking)*
+- [ ] Run a focused literature check across 2024–2026 empirical formalization and autoformalization papers to confirm Section 2 has no notable omissions; add any key references to [`papers/shared/references.bib`](../../papers/shared/references.bib).
+
+---
+
+## Phase 3 — Human Verification Sign-Offs (Highest Human Effort — Scott)
+
+### 8. Independent Human Verification of Remaining Named Critiques
+- *Already signed in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json):* `6` named critiques (`2611.26272`, `2611.04876`, `2605.14610`, `2605.02856`, `2611.07395`, `2611.14586`) + `5` clean spot-checks.
+- [ ] Independently inspect manuscript theorems vs. pinned Lean lines for the remaining named papers in [`main.tex`](main.tex):
+  - **`2611.15128`** (Chiesa et al. — minor undisclosed statement differences & moderate scope gaps)
+  - **`2611.05243`** (Nan & Kroer — faithful logarithmic regret constants)
+- [ ] Optional mathematical double-check of the 4 specific `Paper2Lean` (`2611.26272`, commit `1bde49b`) theorem discrepancies to ensure every characterization in RQ5 is airtight.
+- [ ] Record all new human sign-offs in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json).
+
+### 9. Refresh Blinded Stage-4 Human IRR (`n = 48`, Scott vs. LLM)
+- [ ] Generate a fresh blinded Stage-4 human IRR kit (`n = 48` stratified across the enlarged 15-category corpus) using the **revised 4-way role taxonomy** ([`docs/track1_4way_coding_rubric.md`](../../docs/track1_4way_coding_rubric.md)) and full evidence snippets (fixing the abbreviated-kit omissions from the initial `n = 30` run).
+- [ ] Complete independent blinded human coding (Scott, ~2–3 hrs; second human rater deferred post-arXiv per [`docs/NEXT_STEPS.md`](../../docs/NEXT_STEPS.md)).
+- [ ] Score agreement ($\kappa$, $\alpha$, exact agreement) via [`scripts/compute_irr.py`](../../scripts/compute_irr.py), update canonical artifacts and Section 4 of [`main.tex`](main.tex), and remove the caveat that the revised role taxonomy lacks independent validation.
+
+---
+
+## Phase 4 — Final Pre-arXiv Packaging & Submission
+
+### 10. Final Verification, Archival Tag, & arXiv Upload
+- [ ] Verify all CI gates pass cleanly:
+  - `uv run pytest -v`
+  - `uv run python scripts/audit_bib.py --live`
+  - `uv run python scripts/check_paper_numbers.py`
+  - `uv run python scripts/export_blind_artifact.py` (`0` leaks)
+  - `make -C papers/lean-adoption-2026` (`0` errors, `0` warnings, `0` overfull hboxes)
+- [ ] *(Optional)* Tag a GitHub release & mint a Zenodo archival DOI, replacing `(archival DOI pending)` in [`main.tex`](main.tex) and [`papers/shared/references.bib`](../../papers/shared/references.bib).
+- [ ] Package and standalone test-compile a flat arXiv submission tarball (`main.tex`, `main.bbl`, and the 3 vector figure PDFs) and upload to arXiv (Scott).
+
+---
+
+## Explicitly Deferred Post-arXiv
+
+- Venue-strength assessment and journal/conference selection (see [`docs/publication_strategy.html`](../../docs/publication_strategy.html)).
+- Second independent human rater (`annotator_2`) and cross-model / open-weight LLM judge calibration (see [`docs/NEXT_STEPS.md`](../../docs/NEXT_STEPS.md)).
+- Optional numeric directory prefixing (e.g., `00_`) for future `papers/` variants (keep `papers/lean-adoption-2026/` as-is).
