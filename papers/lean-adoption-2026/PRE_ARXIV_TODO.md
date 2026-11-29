@@ -17,7 +17,7 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 - [x] Recreate `fig_trajectory.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) and switch from cropped `eligibility.pdf` to vector `fig_eligibility_adjusted_adoption.pdf`.
 - [x] Explicitly cite **Astra 6.2** for editorial assistance in `Data, code and AI use`.
 - [x] Switch code license from MIT to `BSD-3-Clause` ([`LICENSE`](../../LICENSE)) while keeping `CC-BY-4.0` for curated artifacts ([`artifacts/LICENSE`](../../artifacts/LICENSE)).
-- [x] Update author affiliations (*Scott Moeller: Independent Researcher*; *Bhaskar Krishnamachari: Ming Hsieh Dept. of ECE, Viterbi School of Engineering, USC*).
+- [x] Update author affiliations (*Scott Moeller: Independent Researcher, Rhode Island, USA*; *Bhaskar Krishnamachari: Ming Hsieh Dept. of ECE, Viterbi School of Engineering, USC*).
 
 ---
 
