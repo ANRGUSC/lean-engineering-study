@@ -25,7 +25,7 @@ Stage 1–3: Deterministic Zero-Token Python Pipeline (`src/`)
   ▼
 Stage 4, 5 & E2: Read-Only Parallel LLM Workflows (`workflows/`)
   ├── classify_candidates.py        → 75 initial-v1 + 7 retroactive = 82 confirmed Lean preprints (Gemini 4 Hydrogen, High)
-  ├── classify_lean_eligibility.py  → Stage E2 3-stratum Neyman SRS (n = 439 unique T2 papers; Gemini 4 Hydrogen, High)
+  ├── classify_lean_eligibility.py  → Stage E2 3-stratum Neyman SRS (n = 861 unique T2 papers; Gemini 4 Hydrogen, High)
   └── audit_layer_a.py              → 27 Layer-A semantic audits (22 Eng. Alg. + 2 Meta-Sys. + 3 Math/TCS; Gemini 4 Hydrogen, Extra High)
   │
   ▼
@@ -72,7 +72,7 @@ Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
 - **Deterministic Sampling Seeds:**
   - Stage-2 recall calibration: `20261122` (200 GitHub + 100 non-GitHub initial-8) and `20261125` (+50 GitHub + 25 non-GitHub for the remaining 7 categories; total `250` GitHub / `125` non-GitHub).
   - Blinded Stage-4 human IRR (`n = 30`): `20261123`.
-  - Stage E2 eligibility estimation: `20261125` (45-paper random pilot) and seed prefix `e2_20261126` (per-category 3-stratum Neyman SRS: 30 draws/category, floors `no-formal ≤ 4`, `formal ≥ 10`, `weak ≥ 6`; 450 draws / `439` unique T2 papers; 4,000 Beta-Binomial MC draws/category; 2,000 stratified bootstrap replicates for pooled Hájek CIs).
+  - Stage E2 eligibility estimation: `20261125` (45-paper random pilot) and seed prefix `e2_20261126` (per-category 3-stratum Neyman SRS: up to 60 draws/category, floors `no-formal ≤ 4`, `formal ≥ 10`, `weak ≥ 6`; 888 draws / `861` unique T2 papers; 8,000 Beta-Binomial MC draws/category; 2,000 stratified bootstrap replicates for pooled Hájek CIs).
 - **Clean-Room Docker Isolation (`sandbox/`):** Ephemeral `docker run --rm` with `--network=none`, `--user 65534:65534`, `--cap-drop=ALL`, `--security-opt=no-new-privileges:true`, `--cpus=4`, `--memory=10g`, `--pids-limit=512`, read-only source/cache mounts, `1,800s` build timeout, `900s` axiom-collection timeout, and `core.hooksPath=/dev/null` during host clones.
 - **Paper-Owned LoC Harmonization (`scripts/build_unified_15cat_artifacts.py`):** Excludes multi-paper sibling subpackages (`PolynomialRealizationsProgram`, `leanVM`), vendored third-party trees (`vendor/`, `Vendor/`, `OAI/`, `RellichKondrachov/`, `PrimeNumberTheoremAnd/`), `25.7M` lines of exploration scratch logs (`research/` in `2611.06896`), and `6.8k` unproved `OpenProblem/` stubs (`2511.13056`).
 - **Off-arXiv Bibliometric Endpoints (`scripts/probe_off_arxiv.py`):** TechRxiv (Crossref prefix `10.36227`), engrXiv (Crossref prefix `10.31224`), and OpenAlex Engineering (`fields/22`) over `2025-01-01`–`2026-11-25` with manual adjudication of raw hits.

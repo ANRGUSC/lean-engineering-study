@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-11-28  
 **Pre-arXiv must-do checklist:** [`papers/lean-adoption-2026/PRE_ARXIV_TODO.md`](../papers/lean-adoption-2026/PRE_ARXIV_TODO.md)  
-**Current shipped baseline:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) + canonical 15-category artifacts (`12,613` preprints, `82` confirmed Lean papers, `439`-paper eligibility audit, `27` Layer-A audits, `23` compact Docker builds, `30/30` Stage-4 IRR).
+**Current shipped baseline:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) + canonical 15-category artifacts (`12,613` preprints, `82` confirmed Lean papers, `861`-paper eligibility audit, `27` Layer-A audits, `23` compact Docker builds [`20` non-operational in manuscript], `30/30` Stage-4 IRR).
 
 All core data collection, eligibility modeling, dynamic verification, human co-review, and manuscript integration milestones for the November 2026 preprint are **complete** (historical logs archived in [`docs/archive/`](archive/README.md)). The remaining open items target archival journal/conference submission and 2027 follow-on waves:
 

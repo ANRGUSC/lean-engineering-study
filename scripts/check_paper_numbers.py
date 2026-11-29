@@ -569,8 +569,11 @@ def check_headline_prose(
         _must(f"{e1_counts['E1_no_formal_claims']:,}", "E1 no formal claims count")
 
     if elig is not None:
+        sd = elig["sampling_design"]
         pt = elig["overall_t2_pooled"]["estimates"]
         pc = elig["per_category"]
+        _must(f"{sd['total_category_draws']:,} draws", "Stage E2 total category draws")
+        _must(f"{sd['unique_t2_papers_classified']:,} unique papers", "Stage E2 unique papers classified")
         _must(f"{pt['tier1_theorem_bearing']['pct']:.1f}\\%", "pooled Tier-1 theorem-bearing share")
         _must(
             f"{pt['tier1_theorem_bearing']['ci_95_pct'][0]:.1f}--{pt['tier1_theorem_bearing']['ci_95_pct'][1]:.1f}\\%",

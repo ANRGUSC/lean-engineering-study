@@ -44,10 +44,10 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 
 ## Phase 2 — Statistical Upgrade, Figure Split & Related Work (Medium)
 
-### 5. Resample Stage E2 Eligibility at Uniform 60 Draws / Category
-- [ ] Re-run Stage E2 sampling at **uniform 60 draws/category** across all 15 categories using cached E1 full-text data (`data/eligibility_t2.db`, `0` re-scraping tokens) and `--skip-cached-model flash` so the existing 439 classified papers are reused for free (`~420–440` net-new papers ≈ `~500K–600K` `flash` tokens, ~3–5 min at concurrency 10).
-- [ ] Re-run `uv run python -m src.analyze_lean_eligibility` to regenerate [`artifacts/lean_eligibility_t2.json`](../../artifacts/lean_eligibility_t2.json) and [`reports/lean_eligibility_analysis.md`](../../reports/lean_eligibility_analysis.md) with tighter per-category 95% CIs.
-- [ ] Update **Table 3** (`tab:elig`), Section 3.3 & Section 5.2 prose (sampling counts, pooled shares, per-category CIs), and [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py).
+### 5. Resample Stage E2 Eligibility at Uniform 60 Draws / Category *(DONE 2026-11-29)*
+- [x] Re-run Stage E2 sampling at **uniform 60 draws/category** across all 15 categories using cached E1 full-text data (`data/eligibility_t2.db`, `0` re-scraping tokens) and `--skip-cached-model flash` (`888` draws / `861` unique T2 papers; `436` reused from cache, `425` net-new classified across 9 waves on `flash`).
+- [x] Re-run `uv run python -m src.analyze_lean_eligibility` to regenerate [`artifacts/lean_eligibility_t2.json`](../../artifacts/lean_eligibility_t2.json) and [`reports/lean_eligibility_analysis.md`](../../reports/lean_eligibility_analysis.md) with tighter per-category and pooled 95% CIs (`L1+L2` share `35.1% [33.0–37.3%]`, Tier-1 adoption `61/1,862 = 3.28% [2.4–4.5%]`, `L1` `49/1,400 = 3.50% [2.4–5.0%]`, `L2` `12/462 = 2.60% [1.2–5.4%]`).
+- [x] Update **Table 3** (`tab:elig`), Abstract, Section 3.3 & Section 5.2 prose, regenerated figures, [`docs/AS_BUILT.md`](../../docs/AS_BUILT.md), [`docs/NEXT_STEPS.md`](../../docs/NEXT_STEPS.md), and verify [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py).
 
 ### 6. Redesign Eligibility Figure — Split into Two Full-Width Figures
 - [ ] Split `fig_eligibility_adjusted_adoption.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) into **two separate full-width, high-readability vector figures** with enlarged fonts and clean spacing:
