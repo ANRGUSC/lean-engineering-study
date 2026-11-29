@@ -137,4 +137,4 @@ uv run python scripts/build_unified_15cat_artifacts.py
 ## 5. CI Workflows (`.github/workflows/`)
 
 - **[`ci.yml`](../.github/workflows/ci.yml):** Runs on every push/PR — `uv sync --frozen --dev`, `pytest -v`, `scripts/audit_bib.py`, `scripts/check_paper_numbers.py`, zero-tracked-PDF check (`git ls-files '*.pdf'`), and `scripts/export_blind_artifact.py`.
-- **[`build-papers.yml`](../.github/workflows/build-papers.yml):** Regenerates all vector PDF figures from `artifacts/`, compiles every `papers/*/main.tex` variant (excluding `papers/shared/`), uploads build artifacts, and publishes `<variant>.pdf` to the rolling `papers-latest` GitHub pre-release on pushes to `main`.
+- **[`build-papers.yml`](../.github/workflows/build-papers.yml):** Regenerates all 9 vector PDF figures from `artifacts/`, compiles every `papers/*/main.tex` variant (excluding `papers/shared/`), uploads build artifacts (90-day retention), and publishes `lean-adoption-2026.pdf` durably to the rolling [`papers-latest`](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) GitHub pre-release on pushes to `main`.

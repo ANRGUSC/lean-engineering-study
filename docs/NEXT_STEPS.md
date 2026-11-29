@@ -2,13 +2,13 @@
 
 **Last updated:** 2026-11-29  
 **Pre-arXiv must-do checklist:** [`papers/lean-adoption-2026/PRE_ARXIV_TODO.md`](../papers/lean-adoption-2026/PRE_ARXIV_TODO.md)  
-**Current shipped baseline:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) + canonical 15-category artifacts (`12,613` preprints, `82` confirmed Lean papers, `861`-paper eligibility audit, `27` Layer-A audits, `23` compact Docker builds [`20` non-operational in manuscript], `30/30` Stage-4 IRR).
+**Current shipped baseline:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) (`14` pages; pre-arXiv Items 1–3 & 5–7 complete; Item 4 provisional Figure 1 F1-B and Item 7 Section 2 commit `e726c26` awaiting Bhaskar's review; Phase 3 Items 8–9 ready next) + canonical 15-category artifacts (`12,613` preprints, `82` confirmed Lean papers, `888`-draw / `861`-paper eligibility audit, `27` Layer-A audits, `23` compact Docker builds [`20` non-operational in manuscript], `30/30` Stage-4 IRR, `100` live-verified BibTeX entries). Rolling PDF published at [`papers-latest`](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf).
 
 All core data collection, eligibility modeling, dynamic verification, human co-review, and manuscript integration milestones for the November 2026 preprint are **complete** (historical logs archived in [`docs/archive/`](archive/README.md)). The remaining open items target archival journal/conference submission and 2027 follow-on waves:
 
 1. **Archival Release & DOI Minting**
    - [ ] Mint a permanent Zenodo DOI / GitHub release tag for the replication package and replace `(archival DOI pending)` in [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) and [`papers/shared/references.bib`](../papers/shared/references.bib) (`moeller2026replication`).
-   - [ ] Remove the stale legacy `arxiv-empirical.pdf` asset from the rolling `papers-latest` GitHub Release (if still present).
+   - [x] Removed the stale legacy `arxiv-empirical.pdf` asset from the rolling `papers-latest` GitHub Release (2026-11-29; only `lean-adoption-2026.pdf` remains).
 
 2. **Phase B2 Dual-Rater 4-Way Role IRR (`47 → 82` Papers)**
    - [ ] Refresh `artifacts/human_annotations/track1_4way_coding_blank.csv` to cover all `82` confirmed 15-category papers (or a stratified subset) and run independent dual-rater coding (`annotator_1` + `annotator_2`) on the revised 4-way taxonomy ([`docs/track1_4way_coding_rubric.md`](track1_4way_coding_rubric.md)).

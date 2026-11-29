@@ -2,6 +2,8 @@
 
 **Status:** Active pre-submission checklist for [`papers/lean-adoption-2026/main.tex`](main.tex) (*Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts*)  
 **Submission owner:** Scott Moeller (posting to arXiv; Bhaskar's Nov quota reached)  
+**Latest compiled PDF:** [`lean-adoption-2026.pdf` (`papers-latest` rolling release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) (`14` pages, `0` warnings; stale `arxiv-empirical.pdf` pruned 2026-11-29)  
+**Checkpoint:** Phases 1–2 complete (Items 1–3 & 5–7 done; Item 4 provisional F1-B and Item 7 Section 2 commit `e726c26` awaiting Bhaskar's sign-off); Phase 3 human sign-offs (Items 8–9) ready next.  
 **Last updated:** 2026-11-29
 
 Items are ordered **small/fast first → largest/deepest last** so quick wins and scope cuts land before heavy re-runs and human review.
