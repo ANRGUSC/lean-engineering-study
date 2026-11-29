@@ -1,6 +1,6 @@
 # Open Next Steps (Archival & Follow-On Work)
 
-**Last updated:** 2026-11-28  
+**Last updated:** 2026-11-29  
 **Pre-arXiv must-do checklist:** [`papers/lean-adoption-2026/PRE_ARXIV_TODO.md`](../papers/lean-adoption-2026/PRE_ARXIV_TODO.md)  
 **Current shipped baseline:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) + canonical 15-category artifacts (`12,613` preprints, `82` confirmed Lean papers, `861`-paper eligibility audit, `27` Layer-A audits, `23` compact Docker builds [`20` non-operational in manuscript], `30/30` Stage-4 IRR).
 

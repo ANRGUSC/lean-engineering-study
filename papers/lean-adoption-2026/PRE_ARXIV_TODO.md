@@ -2,7 +2,7 @@
 
 **Status:** Active pre-submission checklist for [`papers/lean-adoption-2026/main.tex`](main.tex) (*Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts*)  
 **Submission owner:** Scott Moeller (posting to arXiv; Bhaskar's Nov quota reached)  
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29
 
 Items are ordered **small/fast first → largest/deepest last** so quick wins and scope cuts land before heavy re-runs and human review.
 

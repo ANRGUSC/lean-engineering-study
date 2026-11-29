@@ -1,6 +1,6 @@
 # As-Built System Architecture & Reproduction Guide
 
-**Last updated:** 2026-11-28  
+**Last updated:** 2026-11-29  
 **Active manuscript:** [`papers/lean-adoption-2026/main.tex`](../papers/lean-adoption-2026/main.tex) (*Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts*)  
 **Licenses:** `BSD-3-Clause` for code ([`LICENSE`](../LICENSE)) · `CC-BY-4.0` for curated artifacts & annotations ([`artifacts/LICENSE`](../artifacts/LICENSE))
 
