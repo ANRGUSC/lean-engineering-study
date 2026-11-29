@@ -55,8 +55,9 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
   - **Figure 3 (`fig_conditional_adoption.pdf`):** Raw whole-category `v1` adoption vs. Tier-1 theorem-bearing conditional adoption (propagated 95% CIs, highlighting the `eess.SY`/`eess.SP` community adoption gap vs. composition-driven zeros).
 - [x] Updated [`main.tex`](main.tex) (including `hyperref` load-order fix for zero-warning compilation) and [`Makefile`](Makefile), visually inspected both standalone figures and compiled PDF Pages 8–9, and verified all CI gates pass (`0` warnings, `0` overfull/underfull hboxes).
 
-### 7. Lightweight Targeted Related Work Sweep *(Optional / Non-Blocking)*
-- [ ] Run a focused literature check across 2024–2026 empirical formalization and autoformalization papers to confirm Section 2 has no notable omissions; add any key references to [`papers/shared/references.bib`](../../papers/shared/references.bib).
+### 7. Lightweight Targeted Related Work Sweep *(DONE 2026-11-29)*
+- [x] Conducted a focused 2024–2026 live arXiv sweep confirming no prior longitudinal empirical census, eligibility-adjusted cross-field study, or joint clean-room build + semantic audit of Lean engineering preprints.
+- [x] Fetched and audited full HTML5 texts of 10 key references (`mathlib2020`, `yang2024formal`, `weng2025autoformalization`, `toobysmith2024heplean`, `long2026cambench`, `zhang2026ai4slt`, `zhang2026beyond`, `ammanamanchi2026faults`, `venturim2026leantrail`, `che2026proofpatch`), added them to [`papers/shared/references.bib`](../../papers/shared/references.bib) (`100/100` entries / `98/98` arXiv eprints + `mathlib2020` Crossref DOI verified via `audit_bib.py --live`), and expanded Section 2 of [`main.tex`](main.tex) in a standalone co-author-reviewable commit (`e726c26`; `14`-page PDF, `0` warnings/overfull/underfull hboxes).
 
 ---
 
