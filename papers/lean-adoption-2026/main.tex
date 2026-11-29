@@ -2,14 +2,15 @@
 \usepackage[margin=0.92in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{booktabs,tabularx,graphicx,amsmath,xcolor,hyperref,enumitem,float}
+\usepackage{booktabs,tabularx,graphicx,amsmath,xcolor,enumitem,float}
 \usepackage{lmodern}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\usepackage{hyperref}
 \graphicspath{{../shared/figures/}}
 \definecolor{ink}{HTML}{173C50}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\usepackage{titlesec}\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \title{\vspace{-1.5em}\textbf{Lean Adoption in Engineering Research}\\[5pt]\large A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts}
 \author{Scott Moeller\\\small Independent Researcher \and Bhaskar Krishnamachari\\\small Ming Hsieh Dept.\ of Electrical and Computer Engineering\\\small Viterbi School of Engineering, University of Southern California}
@@ -116,15 +117,16 @@ Game theory and dynamical systems have the highest raw rates, but most of their 
 
 Across all three windows, the complete eess archive contained 3,558 unique papers and five adopters. Outside systems and control, just one of 1,958 papers reported Lean (a May signal-processing paper). Robotics, networking, image/video, computational engineering and audio/speech had no detected contribution in any window. Performance and queueing had no first-submission adopter but one later revision.
 \subsubsection*{Are there fewer proofs to formalize in some fields?}
-An estimated 35.1\% of November papers contain original mathematical theorems (95\% CI 33.0--37.3\%): 26.4\% in L1 and 8.7\% in L2. Another 2.5\% concern operational specifications, 12.5\% are heuristic/numerical and 49.8\% empirical/survey. Matching adopters to the appropriate group gives the rates in Table~\ref{tab:elig}.
+An estimated 35.1\% of November papers contain original mathematical theorems (95\% CI 33.0--37.3\%): 26.4\% in L1 and 8.7\% in L2. Another 2.5\% concern operational specifications, 12.5\% are heuristic/numerical and 49.8\% empirical/survey (Figure~\ref{fig:eligibility_comp}). Matching adopters to the appropriate group gives the rates in Table~\ref{tab:elig}.
 \begin{table}[!ht]\centering\small
 \caption{Estimated November eligibility and matched adoption. Denominators are estimates; intervals incorporate sampling uncertainty.}\label{tab:elig}
 \begin{tabular}{lrrr}\toprule Group & Estimated papers & Adopters & Rate (95\% CI)\\\midrule
 Theorem-bearing (L1+L2)&1,862&61&3.28\% (2.4--4.5)\\
 Lean-amenable math (L1)&1,400&49&3.50\% (2.4--5.0)\\
 Library-frontier math (L2)&462&12&2.60\% (1.2--5.4)\\\bottomrule\end{tabular}\end{table}
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_eligibility_adjusted_adoption.pdf}\caption{Estimated eligibility composition and adoption conditional on theorem-bearing mathematics, with propagated 95\% intervals.}\label{fig:eligibility}\end{figure}
-Distributed computing rises to 8.8\% among theorem-bearing papers (95\% CI 2.5--16.2\%), and fluid dynamics to 8.6\% (1.6--22.2\%), though the latter rests on only two adopters and a small estimated denominator. These rates include mathematical cross-lists, not just engineering algorithmic proofs.
+\begin{figure}[!ht]\centering\includegraphics[width=\linewidth]{fig_eligibility_composition.pdf}\caption{Post-stratified five-class mathematical eligibility composition (L1--L5) across all 15 arXiv categories and the pooled November 2026 corpus ($N=5{,}303$), ordered by theorem-bearing share (Tier~1: L1+L2).}\label{fig:eligibility_comp}\end{figure}
+Conditioning on theorem-bearing papers changes the cross-field comparison substantially (Figure~\ref{fig:conditional_adoption}). Distributed computing rises to 8.8\% among theorem-bearing papers (95\% CI 2.5--16.2\%), and fluid dynamics to 8.6\% (1.6--22.2\%), though the latter rests on only two adopters and a small estimated denominator. These rates include mathematical cross-lists, not just engineering algorithmic proofs.
+\begin{figure}[!ht]\centering\includegraphics[width=\linewidth]{fig_conditional_adoption.pdf}\caption{Raw whole-category first-submission Lean adoption versus Tier-1 theorem-bearing conditional adoption (math/algorithmic adopters divided by estimated L1+L2 papers) in November 2026, with propagated 95\% confidence intervals. Highlighted bands contrast the systems/control and signal-processing community adoption gap against composition-driven zeros.}\label{fig:conditional_adoption}\end{figure}
 
 The most striking contrast is between robotics, image/video and audio/speech, where relatively few papers appear mathematically eligible, and systems/control and signal processing, where approximately 292 and 119 papers respectively were judged Lean-amenable. Only three adopters appeared in the former and none in the latter (signal processing's L1 upper interval bound is 2.9\%). Differences in research composition thus offer a plausible explanation for some zeros but not the whole pattern. The data do not establish why individual researchers choose not to formalize.
 
@@ -161,7 +163,7 @@ In the principal theorems examined across 22 engineering repositories, reviewers
 
 \textbf{A numerical result with external assumptions.} A water-wave study (\arx{2611.07395}~\cite{arxiv2611_07395}) contains formal analytic developments but relies on disclosed Julia/Arb numerical certificate axioms.\footnote{Commit e775377: PaperCertificateAxioms.lean:16--45; PaperTheorems.lean:17--47; WaveCAP.lean:36--41.} A reader needs to evaluate those assumptions separately from the checked analysis.
 
-\textbf{When the formal statement changes.} Paper2Lean (\arx{2611.26272}~\cite{arxiv2611_26272}) formalized 20 published optimization papers. Reviewers found material discrepancies in its released snapshot, including (in an item rated 11/11 faithful in Paper2Lean's own Table 1) an extra global Lipschitz hypothesis in a Moudafi--Oliny result, an added finite-dimensional restriction in a G\"{u}ler theorem, and a monotonicity statement without the corresponding convergence conclusion in an Attouch--Adly result. In an Abbas--Attouch declaration, weak convergence is assumed rather than derived; Lean proves the upgrade to strong convergence. A reader relying on the original starting assumptions must also establish weak convergence. These findings concern the inspected declarations at commit 1bde49b, not every theorem in the project.\footnote{Moudafi\_Oliny/items/thm\_1.lean:1500 vs. def\_5.lean:28--29; AbbasDynamical2015/items/rem\_3.lean:33--57; Guler\_1992/items/thm\_3.lean:45--46; Attouch\_Adly/items/thm\_9.lean:11--19.}
+\textbf{When the formal statement changes.} Paper2Lean (\arx{2611.26272}~\cite{arxiv2611_26272}) formalized 20 published optimization papers. Reviewers found material discrepancies in its released snapshot, including (in an item rated 11/11 faithful in Paper2Lean's own Table 1) an extra global Lipschitz hypothesis in a Moudafi--Oliny result, an added finite-dimensional restriction in a G\"{u}ler theorem, and a monotonicity statement without the corresponding convergence conclusion in an Attouch--Adly result. In an Abbas--Attouch declaration, weak convergence is assumed rather than derived; Lean proves the upgrade to strong convergence. A reader relying on the original starting assumptions must also establish weak convergence. These findings concern the inspected declarations at commit 1bde49b, not every theorem in the project.\footnote{\raggedright Moudafi\_Oliny/items/thm\_1.lean:1500 vs.\ def\_5.lean:28--29; AbbasDynamical2015/items/rem\_3.lean:33--57; Guler\_1992/items/thm\_3.lean:45--46; Attouch\_Adly/items/thm\_9.lean:11--19.}
 
 Paper2Lean was the only project among the 27 audited repositories flagged for material undisclosed drift. LongTails~\cite{arxiv2611_13872}, the other audited automated research system, was rated highly faithful. One bulk translation project cannot establish that author-led formalization is generally more reliable than automated translation.
 

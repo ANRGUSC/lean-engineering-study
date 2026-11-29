@@ -44,7 +44,7 @@ Canonical Git-Tracked Artifacts (`artifacts/`, <2 MB, CC-BY-4.0)
   │
   ▼
 Figures, Manuscript & CI Gates (Zero SQLite Dependency, Zero PDFs in Git)
-  ├── src/generate_figures.py       → 8 vector PDFs in `papers/shared/figures/` (gitignored)
+  ├── src/generate_figures.py       → 9 vector PDFs in `papers/shared/figures/` (gitignored)
   ├── papers/lean-adoption-2026/    → compiled via `make -C papers/lean-adoption-2026` & `.github/workflows/build-papers.yml`
   └── .github/workflows/ci.yml      → `pytest` (60 tests) + `audit_bib.py` + `check_paper_numbers.py` + `export_blind_artifact.py`
 ```
@@ -90,7 +90,7 @@ uv run pytest -v
 uv run python scripts/audit_bib.py          # add --live to query export.arxiv.org
 uv run python scripts/check_paper_numbers.py
 
-# Regenerate all 8 vector PDF figures from git-tracked artifacts/
+# Regenerate all 9 vector PDF figures from git-tracked artifacts/
 uv run python -m src.generate_figures
 
 # Compile papers/lean-adoption-2026/main.pdf (auto-regenerates figures if needed)

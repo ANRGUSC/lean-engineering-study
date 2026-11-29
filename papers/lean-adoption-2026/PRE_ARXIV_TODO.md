@@ -49,11 +49,11 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 - [x] Re-run `uv run python -m src.analyze_lean_eligibility` to regenerate [`artifacts/lean_eligibility_t2.json`](../../artifacts/lean_eligibility_t2.json) and [`reports/lean_eligibility_analysis.md`](../../reports/lean_eligibility_analysis.md) with tighter per-category and pooled 95% CIs (`L1+L2` share `35.1% [33.0–37.3%]`, Tier-1 adoption `61/1,862 = 3.28% [2.4–4.5%]`, `L1` `49/1,400 = 3.50% [2.4–5.0%]`, `L2` `12/462 = 2.60% [1.2–5.4%]`).
 - [x] Update **Table 3** (`tab:elig`), Abstract, Section 3.3 & Section 5.2 prose, regenerated figures, [`docs/AS_BUILT.md`](../../docs/AS_BUILT.md), [`docs/NEXT_STEPS.md`](../../docs/NEXT_STEPS.md), and verify [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py).
 
-### 6. Redesign Eligibility Figure — Split into Two Full-Width Figures
-- [ ] Split `fig_eligibility_adjusted_adoption.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) into **two separate full-width, high-readability vector figures** with enlarged fonts and clean spacing:
-  - **Figure 2:** Five-class T2 eligibility composition (`L1`–`L5`) across all 15 categories + pooled T2.
-  - **Figure 3:** Raw whole-category `v1` adoption vs. Tier-1 theorem-bearing conditional adoption (propagated 95% CIs, highlighting the `eess.SY`/`eess.SP` community adoption gap vs. composition-driven zeros).
-- [ ] Update [`main.tex`](main.tex), [`Makefile`](Makefile), and visually inspect both rendered PDF pages.
+### 6. Redesign Eligibility Figure — Split into Two Full-Width Figures *(DONE 2026-11-29)*
+- [x] Split `fig_eligibility_adjusted_adoption.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) into **two separate full-width, high-readability vector figures** (`fig_eligibility_composition.pdf` and `fig_conditional_adoption.pdf`, replacing the legacy combined generator; 9 vector PDFs total) with enlarged fonts, dynamic callout sync (`~411 L1 papers in SY + SP; 3 Lean`), and clean spacing:
+  - **Figure 2 (`fig_eligibility_composition.pdf`):** Five-class T2 eligibility composition (`L1`–`L5`) across all 15 categories + pooled T2.
+  - **Figure 3 (`fig_conditional_adoption.pdf`):** Raw whole-category `v1` adoption vs. Tier-1 theorem-bearing conditional adoption (propagated 95% CIs, highlighting the `eess.SY`/`eess.SP` community adoption gap vs. composition-driven zeros).
+- [x] Updated [`main.tex`](main.tex) (including `hyperref` load-order fix for zero-warning compilation) and [`Makefile`](Makefile), visually inspected both standalone figures and compiled PDF Pages 8–9, and verified all CI gates pass (`0` warnings, `0` overfull/underfull hboxes).
 
 ### 7. Lightweight Targeted Related Work Sweep *(Optional / Non-Blocking)*
 - [ ] Run a focused literature check across 2024–2026 empirical formalization and autoformalization papers to confirm Section 2 has no notable omissions; add any key references to [`papers/shared/references.bib`](../../papers/shared/references.bib).
