@@ -274,6 +274,53 @@
         "anc/lean/CompanionFinal/P1Audit.lean:1-35"
       ],
       "reconciliation_notes": "Clean-cohort false-negative spot-check: confirmed clean separation between P1-conditional main_theorem and unconditional tails_without_P1/prop318, Mathlib intervalIntegral weak-form equivalence (generator_weak_unique), and candid P1Audit.lean non-triviality/consistency checks. No missed drift found."
+    },
+    {
+      "slice_id": "2026-11",
+      "arxiv_id": "2611.15128",
+      "arxiv_version": "v2",
+      "cohort": "named_critique",
+      "repo_url": "https://github.com/leanEthereum/leanVM",
+      "commit_sha": "fdb317982286422300def1519931e090a5a3d32b",
+      "live_head_unchanged_at_review": false,
+      "annotator_id": "annotator_1",
+      "verification_mode": "human_co_reviewed_with_ai_syntax_assist",
+      "verified_at": "2026-11-29",
+      "overall_fidelity": "partial_or_weakened_formalization",
+      "mode1_severity": "minor_undisclosed",
+      "mode2_severity": "moderate",
+      "mode3_severity": "none",
+      "mode4_severity": "none",
+      "verified_file_lines": [
+        "formal/lean_vm/LeanVM/Protocol/ToArkLib/Whir/AffineCombinerLemma43.lean:199-202",
+        "formal/lean_vm/LeanVM/Protocol/ToArkLib/Whir/AffineCombinerParams.lean:52-79"
+      ],
+      "reconciliation_notes": "Verified against paper v2 (line 2253 AI-usage disclosure) and pinned leanEthereum/leanVM commit fdb3179 (note live GitHub HEAD subsequently advanced to 6e64720). Confirmed card_excSet_le_nAff' faithfully proves the finite-parameter affine MCA bound (Theorem 4.10) with explicit Admissible witness and kernel-checked Remark 5.3 parameters, while the headline asymptotic bound (Theorem 1.1 / Lemma 4.1) and Section 6 lower bounds (Propositions 6.1-6.3) are absent from commit fdb3179 alongside the disclosed Section 5 and Section 7 exclusions. Replaced the vague 'minor undisclosed statement differences and moderate scope gaps' wording in main.tex with this concrete theorem-level observation and pinned commit footnote."
+    },
+    {
+      "slice_id": "2026-11",
+      "arxiv_id": "2611.05243",
+      "arxiv_version": "v1",
+      "cohort": "clean_spot_check",
+      "repo_url": "https://github.com/CoffeeAndConvexity/AltOMD-Lean",
+      "commit_sha": "49ade84f42e7d4fd862a3bd48d6a0c039904849a",
+      "live_head_unchanged_at_review": true,
+      "annotator_id": "annotator_1",
+      "verification_mode": "human_co_reviewed_with_ai_syntax_assist",
+      "verified_at": "2026-11-29",
+      "overall_fidelity": "high_faithful",
+      "mode1_severity": "none",
+      "mode2_severity": "minor_disclosed",
+      "mode3_severity": "none",
+      "mode4_severity": "none",
+      "verified_file_lines": [
+        "AltOMD/Regret/ExtendedRegret.lean:183-209",
+        "AltOMD/Regret/BilinearRegret.lean:60-61",
+        "AltOMD/Regret/Regret.lean:96-97",
+        "AltOMD/Entropy/Shannon/LogarithmicRegret.lean:21-23",
+        "AltOMD/Entropy/Shannon/Algorithm.lean:139-167"
+      ],
+      "reconciliation_notes": "Confirmed live GitHub HEAD unchanged at 49ade84. Verified Theorem 3.7 (ExtendedRegret.logarithmic_regret) and Corollary 4.2 (Shannon.alternatingSimplex_regret / _uniform) match manuscript constants verbatim (C_0 = 24 max{||A||,1} K^2, C = 384 max{||A||,1}, eta = 1/(16 C_0 (floor(log_2 T)+2)), 16 C_0 Lambda_0 (log_2 T + 2) + (128/3 + 4 e^2) C_0^2). Approved main.tex wording as written."
     }
   ]
 }

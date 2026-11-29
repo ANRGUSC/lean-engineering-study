@@ -2,8 +2,8 @@
 
 **Status:** Active pre-submission checklist for [`papers/lean-adoption-2026/main.tex`](main.tex) (*Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts*)  
 **Submission owner:** Scott Moeller (posting to arXiv; Bhaskar's Nov quota reached)  
-**Latest compiled PDF:** [`lean-adoption-2026.pdf` (`papers-latest` rolling release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) (`14` pages, `0` warnings; stale `arxiv-empirical.pdf` pruned 2026-11-29)  
-**Checkpoint:** Phases 1–2 complete (Items 1–3 & 5–7 done; Item 4 provisional F1-B and Item 7 Section 2 commit `e726c26` awaiting Bhaskar's sign-off); Phase 3 human sign-offs (Items 8–9) ready next.  
+**Latest compiled PDF:** [`lean-adoption-2026.pdf` (`papers-latest` rolling release)](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) (`15` pages, `0` warnings; stale `arxiv-empirical.pdf` pruned 2026-11-29)  
+**Checkpoint:** v1 arXiv-ready! Items 1–3, 5–8, and 10 CI/tarball verification done (`cLEANsheet` added to `main.tex`; all 10 named papers in §5.5 human-verified); Item 4/7 co-author confirmation and Item 9 Stage-4 IRR (`n = 48`) deferred to v2.  
 **Last updated:** 2026-11-29
 
 Items are ordered **small/fast first → largest/deepest last** so quick wins and scope cuts land before heavy re-runs and human review.
@@ -65,13 +65,13 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 
 ## Phase 3 — Human Verification Sign-Offs (Highest Human Effort — Scott)
 
-### 8. Independent Human Verification of Remaining Named Critiques
-- *Already signed in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json):* `6` named critiques (`2611.26272`, `2611.04876`, `2605.14610`, `2605.02856`, `2611.07395`, `2611.14586`) + `5` clean spot-checks.
-- [ ] Independently inspect manuscript theorems vs. pinned Lean lines for the remaining named papers in [`main.tex`](main.tex):
-  - **`2611.15128`** (Chiesa et al. — minor undisclosed statement differences & moderate scope gaps)
-  - **`2611.05243`** (Nan & Kroer — faithful logarithmic regret constants)
-- [ ] Optional mathematical double-check of the 4 specific `Paper2Lean` (`2611.26272`, commit `1bde49b`) theorem discrepancies to ensure every characterization in RQ5 is airtight.
-- [ ] Record all new human sign-offs in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json).
+### 8. Independent Human Verification of Remaining Named Critiques *(DONE 2026-11-29)*
+- *Signed in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json) (`13` total: `7` named critiques + `6` clean spot-checks):* all 10 papers named in Section 5.5 of [`main.tex`](main.tex) are now human-verified.
+- [x] Independently inspected manuscript theorems vs. pinned Lean lines for the remaining named papers in [`main.tex`](main.tex):
+  - **`2611.15128`** (Chiesa et al., `leanEthereum/leanVM` @ `fdb3179` — replaced vague label in `main.tex` with concrete theorem-level observation: Theorem 4.10 faithfully proved; headline Theorem 1.1 & Section 6 lower bounds absent alongside disclosed §§5,7 exclusions)
+  - **`2611.05243`** (Nan & Kroer, `CoffeeAndConvexity/AltOMD-Lean` @ `49ade84` — verified Theorem 3.7 & Corollary 4.2 constants verbatim)
+- [x] Reconciled stale `$o(1/\ln t)$` wording for `Paper2Lean` (`2611.26272`, `Attouch_Adly` `thm_9.lean`) across public audit artifacts (`layer_a_audits.json`, `longitudinal_summary.json`, `phase2_layer_a_audit.md`) to match the human-verified manuscript wording.
+- [x] Recorded new human sign-offs in [`artifacts/human_annotations/layer_a_human_verification.json`](../../artifacts/human_annotations/layer_a_human_verification.json) and synced [`artifacts/unified_15cat_panel.json`](../../artifacts/unified_15cat_panel.json) and Section 4 of [`main.tex`](main.tex).
 
 ### 9. Refresh Blinded Stage-4 Human IRR (`n = 48`, Scott vs. LLM)
 - [ ] Generate a fresh blinded Stage-4 human IRR kit (`n = 48` stratified across the enlarged 15-category corpus) using the **revised 4-way role taxonomy** ([`docs/track1_4way_coding_rubric.md`](../../docs/track1_4way_coding_rubric.md)) and full evidence snippets (fixing the abbreviated-kit omissions from the initial `n = 30` run).
@@ -83,14 +83,15 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 ## Phase 4 — Final Pre-arXiv Packaging & Submission
 
 ### 10. Final Verification, Archival Tag, & arXiv Upload
-- [ ] Verify all CI gates pass cleanly:
-  - `uv run pytest -v`
-  - `uv run python scripts/audit_bib.py --live`
-  - `uv run python scripts/check_paper_numbers.py`
+- [x] Verify all CI gates pass cleanly *(DONE 2026-11-29)*:
+  - `uv run pytest -v` (`60/60` passed)
+  - `uv run python scripts/audit_bib.py --live` (`100` entries, `0` issues)
+  - `uv run python scripts/check_paper_numbers.py` (`PASSED`)
   - `uv run python scripts/export_blind_artifact.py` (`0` leaks)
-  - `make -C papers/lean-adoption-2026` (`0` errors, `0` warnings, `0` overfull hboxes)
-- [ ] *(Optional)* Tag a GitHub release & mint a Zenodo archival DOI, replacing `(archival DOI pending)` in [`main.tex`](main.tex) and [`papers/shared/references.bib`](../../papers/shared/references.bib).
-- [ ] Package and standalone test-compile a flat arXiv submission tarball (`main.tex`, `main.bbl`, and the 3 vector figure PDFs) and upload to arXiv (Scott).
+  - `make -C papers/lean-adoption-2026` (`15` pages, `0` errors, `0` warnings, `0` overfull hboxes)
+- [ ] *(Optional — v2)* Tag a GitHub release & mint a Zenodo archival DOI, replacing `(archival DOI pending)` in [`main.tex`](main.tex) and [`papers/shared/references.bib`](../../papers/shared/references.bib).
+- [x] Package and standalone test-compile flat arXiv submission tarball (`dist/arxiv-lean-adoption-2026-v1.tar.gz`: `main.tex`, `main.bbl`, and the 3 vector figure PDFs; `0` warnings/errors on standalone `pdflatex`).
+- [ ] Upload `dist/arxiv-lean-adoption-2026-v1.tar.gz` to arXiv (Scott).
 
 ---
 

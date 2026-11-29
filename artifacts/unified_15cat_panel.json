@@ -10915,23 +10915,25 @@
       "multirater_alpha": {}
     },
     "layer_a_human_co_review": {
-      "total_reviewed": 11,
-      "named_critiques_reviewed": 6,
-      "clean_spot_checks_reviewed": 5,
+      "total_reviewed": 13,
+      "named_critiques_reviewed": 7,
+      "clean_spot_checks_reviewed": 6,
       "named_critique_ids": [
         "2611.26272",
         "2611.04876",
         "2605.14610",
         "2605.02856",
         "2611.07395",
-        "2611.14586"
+        "2611.14586",
+        "2611.15128"
       ],
       "clean_spot_check_ids": [
         "2611.13872",
         "2605.09552",
         "2611.08172",
         "2611.11713",
-        "2611.12585"
+        "2611.12585",
+        "2611.05243"
       ]
     }
   }
