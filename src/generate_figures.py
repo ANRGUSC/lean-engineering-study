@@ -390,63 +390,90 @@ def make_trajectory(
     out_dir: Path = FIG_DIR,
     save_previews: bool = False,
 ) -> None:
-    """Clean single-panel adoption trajectory figure for `papers/lean-adoption-2026/main.tex`."""
+    """Within-category Lean adoption trajectories for `papers/lean-adoption-2026/main.tex` (Option F1-B)."""
     slices = panel["slices"]
     x = np.arange(len(slices), dtype=float)
     x_labels = ["Nov 2025", "May 2026", "Nov 2026"]
+    all_lean_pct = [s["confirmed_v1"]["pct"] for s in slices]
 
-    all_lean_pct = np.array([s["confirmed_v1"]["pct"] for s in slices], dtype=float)
-    eng_alg_pct = np.array([s["roles_v1"]["eng_algorithmic_proof"]["pct"] for s in slices], dtype=float)
-    other_fv_pct = np.array([s["beyond_lean_stage2"]["pct"] for s in slices], dtype=float)
+    fig, ax = plt.subplots(figsize=(7.6, 4.1))
 
-    fig, ax = plt.subplots(figsize=(6.5, 3.0))
-    ax.plot(
-        x,
-        all_lean_pct,
-        color="#1f77b4",
-        linestyle="-",
-        marker="o",
-        markersize=6.5,
-        linewidth=1.9,
-        label="All Lean contributions",
-        zorder=4,
-    )
-    ax.plot(
-        x,
-        eng_alg_pct,
-        color="#ff7f0e",
-        linestyle="-",
-        marker="s",
-        markersize=6.2,
-        linewidth=1.9,
-        label="Engineering algorithmic proofs",
-        zorder=4,
-    )
-    ax.plot(
-        x,
-        other_fv_pct,
-        color="#2ca02c",
-        linestyle="--",
-        marker="^",
-        markersize=6.5,
-        linewidth=1.9,
-        label="Other verification tools (mentions)",
-        zorder=3,
+    series = [
+        ("cs.GT", "cs.GT (Game theory)", "#1D4ED8", "o", 2.3, "-", [s["per_category"]["cs.GT"]["confirmed_v1"]["pct"] for s in slices]),
+        ("math.DS", "math.DS (Dynamical systems)", "#7C3AED", "s", 2.0, "-", [s["per_category"]["math.DS"]["confirmed_v1"]["pct"] for s in slices]),
+        ("math.OC", "math.OC (Optimization & control)", "#D97706", "D", 2.0, "-", [s["per_category"]["math.OC"]["confirmed_v1"]["pct"] for s in slices]),
+        ("cs.DC", "cs.DC (Distributed computing)", "#0D9488", "^", 1.8, "-", [s["per_category"]["cs.DC"]["confirmed_v1"]["pct"] for s in slices]),
+        ("cs.IT", "cs.IT (Information theory)", "#DC2626", "v", 1.8, "-", [s["per_category"]["cs.IT"]["confirmed_v1"]["pct"] for s in slices]),
+        ("POOLED", "Pooled 15 categories", "#0F172A", None, 1.7, "--", all_lean_pct),
+        ("cs.CR", "cs.CR (Cryptography & security)", "#475569", "P", 1.7, "-", [s["per_category"]["cs.CR"]["confirmed_v1"]["pct"] for s in slices]),
+        ("flu", "physics.flu-dyn (Fluid dynamics)", "#0284C7", "*", 1.6, "-", [s["per_category"]["physics.flu-dyn"]["confirmed_v1"]["pct"] for s in slices]),
+        ("eess", "eess.* (All 4 EESS categories)", "#64748B", "X", 1.7, ":", [s["eess_archive"]["eess_all_confirmed_v1"]["pct"] for s in slices]),
+    ]
+
+    label_y = {
+        "cs.GT": 9.04,
+        "math.DS": 3.92,
+        "math.OC": 2.95,
+        "cs.DC": 2.35,
+        "cs.IT": 1.80,
+        "POOLED": 1.28,
+        "cs.CR": 0.80,
+        "flu": 0.36,
+        "eess": -0.08,
+    }
+
+    for key, lbl, col, mk, lw, ls, ys in series:
+        ax.plot(
+            x,
+            ys,
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markersize=5.6 if mk else 0,
+            linewidth=lw,
+            zorder=4 if key in ("cs.GT", "math.OC", "POOLED") else 3,
+        )
+        y_end = ys[-1]
+        y_lbl = label_y[key]
+        if abs(y_lbl - y_end) > 0.08:
+            ax.plot([2.03, 2.11], [y_end, y_lbl], color=col, linewidth=0.75, alpha=0.65)
+        ax.text(
+            2.13,
+            y_lbl,
+            f"{lbl}: {y_end:.2f}%",
+            ha="left",
+            va="center",
+            fontsize=8.3,
+            fontweight="bold" if key in ("cs.GT", "math.OC", "POOLED") else "normal",
+            color=col,
+        )
+
+    ax.text(
+        0.02,
+        0.94,
+        "Each curve shows Lean first-submission share\nwithin its own arXiv category total.\n(Six categories remained at 0% in all three windows.)",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=7.9,
+        color="#475569",
+        bbox=dict(boxstyle="round,pad=0.4", facecolor="#F8FAFC", edgecolor="#E2E8F0", linewidth=0.8),
     )
 
     ax.set_xticks(x)
-    ax.set_xticklabels(x_labels, fontsize=9.5)
-    ax.set_ylim(0.0, 1.52)
-    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4])
-    ax.set_ylabel("Share of preprints (%)", fontsize=10.0)
-    ax.tick_params(axis="both", labelsize=9.2)
+    ax.set_xticklabels(x_labels, fontsize=9.2)
+    ax.set_xlim(-0.12, 3.48)
+    ax.set_ylim(-0.45, 9.85)
+    ax.set_yticks([0, 2, 4, 6, 8, 10])
+    ax.set_ylabel("Within-category Lean adoption (%)", fontsize=9.8)
+    ax.set_title("Within-Category Lean Adoption Trajectories (Nov 2025 – Nov 2026)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=10)
+    ax.grid(axis="y", linestyle=":", color="#CBD5E1", alpha=0.8, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#111111")
-    ax.spines["bottom"].set_color("#111111")
-    ax.spines["left"].set_linewidth(0.9)
-    ax.spines["bottom"].set_linewidth(0.9)
-    ax.legend(loc="center left", frameon=False, fontsize=8.8)
+    ax.spines["left"].set_color("#334155")
+    ax.spines["bottom"].set_color("#334155")
+    ax.spines["left"].set_linewidth(0.85)
+    ax.spines["bottom"].set_linewidth(0.85)
 
     plt.tight_layout()
     _save(fig, "fig_trajectory", out_dir=out_dir, save_previews=save_previews)

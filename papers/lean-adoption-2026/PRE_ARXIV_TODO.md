@@ -36,8 +36,9 @@ Items are ordered **small/fast first → largest/deepest last** so quick wins an
 - [x] Drop the `Lean-amenable + operational (L1+L3)` row from **Table 3** (`tab:elig`).
 - [x] Scope **RQ4 / Table 4** (`tab:builds`), Section 3.4, and the Abstract to the **20 non-operational compact repositories** (`15/20 = 75.0%` OOTB pass: `12` clean standard axioms, `3` nonstandard — `sorry`, water-wave numerical axioms, `native_decide`; `3` repaired config; `2` unresolved; `4,545`/`4,625` theorems; median `127.5s`, range `21.0s`–`26 min`; `16` pinned repos / `15` Lean versions; `9/10` Gold OOTB clean), and sync [`scripts/check_paper_numbers.py`](../../scripts/check_paper_numbers.py) and [`tests/test_check_paper_numbers.py`](../../tests/test_check_paper_numbers.py).
 
-### 4. Resolve Figure 1 (`fig_trajectory.pdf`) Framing *(Open Alignment with Bhaskar)*
-- [ ] Confirm with Bhaskar whether Figure 1 stays **pooled share of the 15-category corpus** (current, showing *All Lean*, *Engineering algorithmic proofs*, and *Other verification tools*) or needs an axis/caption clarification or category-level framing.
+### 4. Resolve Figure 1 (`fig_trajectory.pdf`) Framing *(PROVISIONAL F1-B IMPLEMENTED — Awaiting Bhaskar's Final Confirmation)*
+- [x] Redesigned `fig_trajectory.pdf` in [`src/generate_figures.py`](../../src/generate_figures.py) and updated its caption in [`main.tex`](main.tex) to **Option F1-B** (clean single-panel within-category adoption trajectories, zero error bars, plus dashed pooled 15-category reference line) so each curve divides strictly by its own category denominator.
+- [ ] Awaiting Bhaskar's final sign-off on **Option F1-B** (current provisional default) vs. **Option F1-A** (two-panel: pooled stacked corpus + within-category trajectories).
 
 ---
 
