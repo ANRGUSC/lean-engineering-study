@@ -10,6 +10,13 @@ Binary PDFs are **not committed to Git**. Every push to `main` regenerates all v
 - **GitHub Actions Build Artifacts (Paper PDFs + Vector Figures):** [`build-papers.yml` workflow runs](https://github.com/ANRGUSC/lean-engineering-study/actions/workflows/build-papers.yml)
 - **Local Build:** `make -C papers/lean-adoption-2026` (automatically regenerates missing figures from `artifacts/` into `papers/shared/figures/` and compiles `papers/lean-adoption-2026/main.pdf`)
 
+## Companion Tools (Built from This Study)
+
+| Tool | Role | Links |
+| :--- | :--- | :--- |
+| **cLEANsheet** | Deterministic, zero-LLM static hygiene grader and offline clean-room kernel verifier (`Verified Gold`) implementing this study’s 6-category hygiene rubric and failure taxonomy | [Live Web App](https://anrgusc.github.io/cLEANsheet/) · [GitHub (`ANRGUSC/cLEANsheet`)](https://github.com/ANRGUSC/cLEANsheet) |
+| **Proof Atlas** | Agent skill for authoring statement-locked Lean 4 formalizations, interactive Folio proof explorers, deterministic verification manifests, and human paper-to-Lean correspondence review—partly inspired by this study’s semantic-fidelity and reproducibility findings | [GitHub (`ANRGUSC/proof-atlas`)](https://github.com/ANRGUSC/proof-atlas) · [Live Folio Demo](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/) |
+
 ## Key Artifacts
 
 - **Working Empirical Paper (*Lean Adoption in Engineering Research*):** [`papers/lean-adoption-2026/main.tex`](papers/lean-adoption-2026/main.tex) ([`papers/lean-adoption-2026/PRE_ARXIV_TODO.md`](papers/lean-adoption-2026/PRE_ARXIV_TODO.md), [`papers/shared/references.bib`](papers/shared/references.bib), [`papers/lean-adoption-2026/Makefile`](papers/lean-adoption-2026/Makefile)) — concise 14-page longitudinal study of 12,613 arXiv preprints across 15 engineering and applied-theory categories (100% of `eess.*`), denominator-adjusted eligibility (`888` draws / `n=861` unique T2 papers, Tier-1 adoption `3.28%`), 4-way role stratification, 27-repo Layer-A semantic audit under the formalized two-layer rubric (`0/22` engineering algorithmic material drift; `274/274` verified `file:line` refs; `6/6` human-signed named critiques + `5/5` clean spot-checks), clean-room Docker kernel builds (`20` non-operational compact repos in manuscript [`15/20 = 75.0%` OOTB, `4,545` OOTB / `4,625` incl. synth theorems]; `23/23` total in replication archive [`18/23 = 78.3%` OOTB]), `0/250` stratified Stage-2 negative recall calibration (95% UB `1.19%`), 8/8 operational-FV boundary audit, off-arXiv check (TechRxiv/engrXiv/OpenAlex), blinded Stage-4 human IRR (`30/30`, $\kappa=1.000$), and 100-entry live-verified BibTeX database (`papers/shared/references.bib`)
@@ -125,3 +132,19 @@ uv run python scripts/export_blind_artifact.py
 ```
 
 See [`docs/AS_BUILT.md`](docs/AS_BUILT.md) for full pipeline architecture, parameters, and reproduction instructions (including OAI-PMH ingestion, eligibility sampling, artifact synthesis, and sandbox verification).
+
+## Citation
+
+If you use this study, dataset, failure taxonomy, or companion tools in your research, please cite:
+
+```bibtex
+@misc{moeller2026lean_engineering,
+  author       = {Moeller, Scott and Krishnamachari, Bhaskar},
+  title        = {Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts},
+  year         = {2026},
+  howpublished = {Working paper},
+  url          = {https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf}
+}
+```
+
+**Authors:** Scott Moeller (Independent Researcher, Rhode Island, US) and Bhaskar Krishnamachari ([Autonomous Networks Research Group (ANRG)](https://anrg.usc.edu/), Ming Hsieh Department of Electrical and Computer Engineering, Viterbi School of Engineering, University of Southern California).
