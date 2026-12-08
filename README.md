@@ -2,6 +2,8 @@
 
 Empirical pipeline, dataset, and audit artifacts studying **Lean 4 adoption across 12,613 engineering arXiv preprints (2025–2026)**: eligibility denominators, **Lean↔LaTeX authoring paradigms**, **clean-room kernel builds**, **Stage-2 recall**, and **Layer-A semantic fidelity** (grounded in the taxonomy of [`docs/proof-methods.md`](docs/proof-methods.md)).
 
+**Paper:** [arXiv:2612.09157](https://arxiv.org/abs/2612.09157) (v1, December 2026).
+
 ## Compiled Paper PDFs (Built Automatically in CI — Zero PDFs in Git)
 
 Binary PDFs are **not committed to Git**. Every push to `main` regenerates all vector figures from git-tracked `artifacts/`, compiles every `papers/*/main.tex` variant cleanly via GitHub Actions, and publishes downloadable PDFs:
@@ -139,11 +141,14 @@ If you use this study, dataset, failure taxonomy, or companion tools in your res
 
 ```bibtex
 @misc{moeller2026lean_engineering,
-  author       = {Moeller, Scott and Krishnamachari, Bhaskar},
-  title        = {Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts},
-  year         = {2026},
-  howpublished = {Working paper},
-  url          = {https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf}
+  author        = {Moeller, Scott and Krishnamachari, Bhaskar},
+  title         = {Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts},
+  year          = {2026},
+  eprint        = {2612.09157},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  howpublished  = {arXiv:2612.09157 [cs.SE]},
+  url           = {https://arxiv.org/abs/2612.09157}
 }
 ```
 
