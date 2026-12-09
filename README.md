@@ -17,7 +17,7 @@ Binary PDFs are **not committed to Git**. Every push to `main` regenerates all v
 | Tool | Role | Links |
 | :--- | :--- | :--- |
 | **cLEANsheet** | Deterministic, zero-LLM static hygiene grader and offline clean-room kernel verifier (`Verified Gold`) implementing this study’s 6-category hygiene rubric and failure taxonomy | [Live Web App](https://anrgusc.github.io/cLEANsheet/) · [GitHub (`ANRGUSC/cLEANsheet`)](https://github.com/ANRGUSC/cLEANsheet) |
-| **Proof Atlas** | Agent skill for authoring statement-locked Lean 4 formalizations, interactive Folio proof explorers, deterministic verification manifests, and human paper-to-Lean correspondence review—partly inspired by this study’s semantic-fidelity and reproducibility findings | [GitHub (`ANRGUSC/proof-atlas`)](https://github.com/ANRGUSC/proof-atlas) · [Live Folio Demo](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/) |
+| **Proof Rosetta** | Agent skill for authoring statement-locked Lean 4 formalizations, interactive Folio proof explorers, deterministic verification manifests, and human paper-to-Lean correspondence review—partly inspired by this study’s semantic-fidelity and reproducibility findings | [GitHub (`ANRGUSC/proof-rosetta`)](https://github.com/ANRGUSC/proof-rosetta) · [Live Folio Demo](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/) |
 
 ## Key Artifacts
 
