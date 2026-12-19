@@ -153,3 +153,7 @@ If you use this study, dataset, failure taxonomy, or companion tools in your res
 ```
 
 **Authors:** Scott Moeller (Independent Researcher, Rhode Island, US) and Bhaskar Krishnamachari ([Autonomous Networks Research Group (ANRG)](https://anrg.usc.edu/), Ming Hsieh Department of Electrical and Computer Engineering, Viterbi School of Engineering, University of Southern California).
+
+## Contributing
+
+We welcome contributions, including AI-assisted work. See [CONTRIBUTING.md](CONTRIBUTING.md) for project-specific starting points and review guidelines.
